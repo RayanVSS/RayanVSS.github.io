@@ -904,8 +904,8 @@
     <section id="cv" aria-label="CV de Rayan Belhassen">
       <div class="window-bar">~/cv.pdf<a href="#accueil" aria-label="Fermer le CV">×</a></div>
       <div class="pdf-links">
-        <a href="/portfolio/cv.pdf" target="_blank" rel="noopener">Ouvrir dans un onglet ↗</a>
-        <a href="/portfolio/cv.pdf" download="Rayan-Belhassen-CV.pdf">Télécharger le PDF ↓</a>
+        <a href="./French_rayan_cv-1.pdf" target="_blank" rel="noopener">Ouvrir dans un onglet ↗</a>
+        <a href="./French_rayan_cv-1.pdf" download="Rayan-Belhassen-CV.pdf">Télécharger le PDF ↓</a>
       </div>
       <iframe title="CV de Rayan Belhassen au format PDF"></iframe>
     </section>
@@ -1323,8 +1323,7 @@
     });
 
     // Le terminal ne manipule que les informations publiques de cette page.
-    const pdf = location.protocol === 'file:' ? './French_rayan_cv-1.pdf' : '/portfolio/cv.pdf';
-    for (const link of document.querySelectorAll('.pdf-links a')) link.href = pdf;
+    const pdf = document.querySelector('.pdf-links a').href;
     function loadCV() {
       const frame = $('#cv iframe');
       if (location.hash === '#cv' && !frame.hasAttribute('src')) frame.src = pdf;
