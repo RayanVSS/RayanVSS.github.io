@@ -1,0 +1,1717 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio de Rayan Belhassen, étudiant en master Langages et Programmation à Université Paris Cité. Projets en compilation, programmation système et simulation.">
+  <meta name="theme-color" content="#f7f1df">
+  <title>Rayan Belhassen — Portfolio</title>
+  <style>
+    * { box-sizing: border-box; }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:hover { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    h1, h2, h3 { line-height: 1.1; }
+    h1, h2, h3, p { margin: 0; }
+    h2 { letter-spacing: -.055em; }
+    h3 { font-size: 1.35rem; letter-spacing: -.025em; }
+    .eyebrow {
+      color: var(--accent);
+      font: .78rem/1.5 var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin-block: .16em .28em;
+      overflow-wrap: anywhere;
+      line-height: .96;
+    }
+    h1 span { display: block; color: var(--accent); }
+    .intro { max-width: 54ch; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.2rem); }
+    .intro strong { color: var(--text); font-weight: 650; }
+    .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.65rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .65rem 1rem;
+      border: 1px solid var(--accent);
+      border-radius: .45rem;
+      background: var(--accent);
+      color: var(--background);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button:hover { border-color: var(--text); background: var(--text); color: var(--background); }
+    .button-outline { border-color: var(--line); background: var(--surface); color: var(--text); }
+    .button-outline:hover { border-color: var(--accent); background: var(--surface); color: var(--accent); }
+    .section-heading p:last-child:not(:first-child) { margin-top: .65rem; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .card { padding: clamp(1.1rem, 3vw, 1.65rem); background: var(--surface); border: 1px solid var(--line); border-radius: .7rem; }
+    .project { display: flex; flex-direction: column; align-items: flex-start; }
+    .project h3 { margin-top: .55rem; }
+    .card p:not(.eyebrow) { margin-top: .6rem; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: .95rem 0; }
+    .tags li { border: 1px solid var(--line); border-radius: 2rem; padding: .15rem .65rem; color: var(--muted); font: .77rem/1.5 var(--mono); }
+    .project-link { margin-top: auto; color: var(--accent); font-weight: 650; font-size: .9rem; }
+    .project-link:hover { color: var(--text); }
+    .path { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.75rem, 5vw, 4rem); }
+    .path h3 { margin-bottom: .85rem; }
+    .path-list { list-style: none; margin: 0; padding: 0; }
+    .path-list li { border-top: 1px solid var(--line); padding-block: .75rem; }
+    .path-list span { display: block; color: var(--muted); }
+    .path-list .eyebrow { color: var(--accent); }
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .65rem 2rem;
+    }
+    .contact-copy { margin-top: .65rem; color: var(--muted); }
+    .contact .actions { margin-top: .5rem; }
+
+    :root { color-scheme: light; background: #f7f1df; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      color: var(--text);
+      line-height: 1.65;
+      --mono: ui-monospace, "Courier New", monospace;
+      --background: #f7f1df;
+      --surface: #fff9e9;
+      --text: #252623;
+      --muted: #4a493d;
+      --line: #b6b396;
+      --accent: #605e31;
+      --olive: #666b45;
+      --ink: #23252a;
+      --orange: #bb510a;
+      --dock: clamp(5rem, 18svh, 10rem);
+      --tile: min(7.7vw, 12svh, 7rem);
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--background);
+      background-image: linear-gradient(#77735447 1px, transparent 1px),
+                        linear-gradient(90deg, #77735447 1px, transparent 1px);
+      background-size: clamp(24px, 2.95vw, 48px) clamp(24px, 2.95vw, 48px);
+      background-position: center center;
+    }
+    .desktop {
+      display: grid;
+      position: relative;
+      grid-template-rows: 1fr var(--dock);
+      height: 100vh;
+      height: 100dvh;
+      min-height: min(23rem, 100dvh);
+    }
+    .wallpaper { position: relative; display: grid; place-items: center; }
+    .wordmark { width: 57%; color: #777b55; transform: translateY(3svh); }
+    .shortcut, .dock-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #191b18;
+      text-decoration: none;
+      font-size: clamp(.94rem, 1.65vw, 1.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+      transition: translate .16s ease;
+    }
+    .shortcut { position: absolute; gap: .45em; width: 15%; }
+    .shortcut svg, .dock-link svg { width: var(--tile); height: var(--tile); overflow: visible; }
+    .shortcut[href="#profil"] { left: 3%; top: 10%; }
+    .shortcut[href="#projets"] { left: 3%; top: 39%; }
+    .shortcut[href="#competences"] { left: 3%; top: 68%; }
+    .shortcut[href="#contact"] { right: 3%; top: max(10%, 3rem); }
+    .shortcut[href="#parcours"] { right: 3%; top: 39%; }
+    .shortcut[href="#jeux"] { right: 3%; top: 68%; }
+    .shortcut:hover, .dock-link:hover { translate: 0 -4px; color: #484b2d; }
+    .motion-toggle { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-toggle {
+        position: absolute;
+        top: .65rem;
+        right: .75rem;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: .45rem;
+        padding: .36rem .7rem;
+        border: 1px solid var(--ink);
+        border-radius: .45rem;
+        background: var(--surface);
+        font: 700 .85rem/1.35 var(--mono);
+        cursor: pointer;
+      }
+      .motion-toggle input { margin: 0; accent-color: var(--olive); cursor: pointer; }
+      .motion-toggle:has(:checked) { background: var(--olive); color: white; }
+    }
+    @layer shortcut-motion {
+      .shortcut::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        width: var(--tile);
+        aspect-ratio: 1;
+        border: 3px solid var(--olive);
+        border-radius: 50%;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .shortcut { --press: none; }
+      body:has(#profil:target) .shortcut[href="#profil"]:not(:active),
+      body:has(#projets:target) .shortcut[href="#projets"]:not(:active),
+      body:has(#competences:target) .shortcut[href="#competences"]:not(:active),
+      body:has(#contact:target) .shortcut[href="#contact"]:not(:active),
+      body:has(#jeux:target) .shortcut[href="#jeux"]:not(:active),
+      body:has(#parcours:target) .shortcut[href="#parcours"]:not(:active) {
+        --press: click-ring;
+        --flap: folder-open;
+      }
+      .shortcut::before { animation: var(--press) .46s ease-out; }
+      .folder-front {
+        transform-origin: 50% 89%;
+        animation: var(--flap, none) .58s ease-in-out;
+      }
+      .shortcut svg, .dock-link svg { transform-origin: 50% 85%; }
+      .shortcut:active svg, .dock-link:active svg { transform: scale(.9, .8); }
+      body:has(#profil:target) [href="#profil"]:not(:active) svg,
+      body:has(#projets:target) [href="#projets"]:not(:active) svg,
+      body:has(#contact:target) [href="#contact"]:not(:active) svg,
+      body:has(#jeux:target) [href="#jeux"]:not(:active) svg,
+      body:has(#parcours:target) [href="#parcours"]:not(:active) svg,
+      body:has(#competences:target) [href="#competences"]:not(:active) svg {
+        animation: icon-bounce .48s ease-out;
+      }
+    }
+    @keyframes click-ring {
+      from { transform: scale(.6); opacity: .8; }
+      to { transform: scale(1.65); opacity: 0; }
+    }
+    @keyframes folder-open {
+      35%, 55% { transform: skewX(-12deg) scaleY(.55); }
+      80% { transform: scaleY(1.07); }
+    }
+    @keyframes icon-bounce {
+      0% { transform: scale(.93, .8); }
+      32% { transform: translateY(-17%) rotate(-9deg) scale(1.09); }
+      60% { transform: translateY(-3%) rotate(5deg); }
+      80% { transform: translateY(-6%) rotate(-2deg); }
+      100% { transform: none; }
+    }
+    .dock {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: min(4vw, 4.5rem);
+      border-top: 1px solid #676b4d;
+      background: #747953dc;
+    }
+    .dock-link { position: relative; }
+    .dock-link::after {
+      position: absolute;
+      bottom: calc(100% + .6rem);
+      padding: .35rem .7rem;
+      border: 1px solid var(--ink);
+      border-radius: .4rem;
+      background: var(--surface);
+      content: attr(aria-label);
+      font-size: .88rem;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .dock-link:is(:hover, :focus-visible)::after { opacity: 1; }
+    main section {
+      position: fixed;
+      z-index: 3;
+      top: calc((100dvh - var(--dock)) / 2);
+      left: 50%;
+      display: none;
+      width: 61%;
+      max-height: calc(100dvh - var(--dock) - 2rem);
+      overflow: auto;
+      overscroll-behavior: contain;
+      scrollbar-color: var(--olive) #e8e1c9;
+      transform: translate(-50%, -45%) scale(.91);
+      opacity: 0;
+      pointer-events: none;
+      margin: 0;
+      padding: 0;
+      border: 2px solid var(--ink);
+      border-radius: .85rem;
+      background: var(--background);
+      box-shadow: 0 8px 0 #34331a15, 0 16px 35px #39382120;
+      transition: opacity .16s ease-in, transform .19s ease-in, display .19s allow-discrete;
+    }
+    main section.open,
+    body:not(.managed) main section:target,
+    body:not(.managed):not(:target):not(:has(main section:target)) #profil {
+      display: block;
+      z-index: 4;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%);
+      transition: none;
+      animation: window-open .54s .08s cubic-bezier(.22,.7,.32,1) backwards;
+    }
+    #profil { --from-x: -35vw; --from-y: -18vh; }
+    #projets { --from-x: -35vw; --from-y: 4vh; }
+    #contact { --from-x: 35vw; --from-y: -18vh; }
+    #parcours { --from-x: 35vw; --from-y: 4vh; }
+    #jeux { --from-x: 35vw; --from-y: 22vh; width: min(94%, 28rem); }
+    main section.open:not(.front) .window-bar { filter: saturate(.5) brightness(.88); }
+    main section.open:not(.front) iframe { pointer-events: none; }
+    main section.open:not(.front) { box-shadow: 0 4px 12px #24211322; }
+    .arcade { padding: .8rem 1rem 1rem; text-align: center; font: bold .9rem/1.4 var(--mono); }
+    .scoreboard, .game-controls { display: flex; align-items: center; justify-content: space-between; gap: .4rem; }
+    .scoreboard { margin-bottom: .6rem; }
+    .scoreboard h2 { font: 900 1.25rem var(--mono); letter-spacing: .04em; }
+    #board {
+      display: block; width: min(100%, max(11rem, calc(100dvh - var(--dock) - 19rem)));
+      margin: auto; border: 5px solid #29382d; border-radius: .5rem;
+      touch-action: none; image-rendering: pixelated;
+    }
+    #game-status { margin-block: .6rem; color: var(--muted); font: .9rem/1.35 Arial, sans-serif; }
+    .game-controls { justify-content: space-evenly; }
+    .game-controls button {
+      cursor: pointer; touch-action: manipulation; font: bold 1rem var(--mono);
+      border: 2px solid var(--ink); border-radius: .6rem; box-shadow: 0 3px var(--ink);
+      background: var(--surface); color: var(--text); min-height: 2.6rem;
+    }
+    .game-controls button:active { transform: translateY(3px); box-shadow: none; }
+    .game-controls button:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
+    .arrows { display: grid; grid-template-columns: repeat(3, 2.6rem); gap: .35rem; }
+    .arrows button { display: grid; place-items: center; }
+    .arrows button::before {
+      content: ""; width: 1.1rem; height: 1.1rem; background: currentColor;
+      clip-path: polygon(0 39%, 53% 39%, 53% 0, 100% 50%, 53% 100%, 53% 61%, 0 61%);
+    }
+    [data-dir="1"]::before { transform: rotate(90deg); }
+    [data-dir="2"]::before { transform: rotate(180deg); }
+    [data-dir="3"]::before { transform: rotate(270deg); }
+    .arrows button:first-child { grid-column: 2; }
+    .arrows button:nth-child(2) { grid-column: 1; }
+    #play { background: var(--olive); color: white; padding: 0 .7rem; }
+    @media (orientation: landscape) and (max-height: 36rem) {
+      #jeux { width: min(94%, 34rem); }
+      .arcade { display: grid; grid-template-columns: 41% 1fr; gap: .4rem; align-items: center; padding: .5rem; }
+      #board { grid-column: 1; grid-row: 1 / 4; width: min(100%, max(9rem, calc(100dvh - var(--dock) - 7rem))); }
+      .scoreboard, #game-status { margin: 0; font-size: .78rem; }
+      .game-controls button { min-height: 2.2rem; }
+      .arrows { grid-template-columns: repeat(3, 2.2rem); }
+    }
+    #competences { --from-x: -35vw; --from-y: 22vh; }
+    @keyframes window-open {
+      0% { opacity: 0; transform: translate(-50%, -50%) translate(var(--from-x), var(--from-y)) scale(.12); }
+      38% { opacity: 1; }
+      68% { transform: translate(-50%, -50%) scale(1.035); }
+      86% { transform: translate(-50%, -50%) scale(.99); }
+      100% { opacity: 1; transform: translate(-50%, -50%); }
+    }
+    .window-bar {
+      position: sticky;
+      z-index: 1;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .4rem;
+      padding: .6rem 1rem;
+      border-bottom: 2px solid var(--ink);
+      background: var(--olive);
+      color: white;
+      font: bold clamp(.84rem, 1.5vw, 1.25rem) var(--mono);
+    }
+    .window-bar a {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 1.8rem;
+      aspect-ratio: 1;
+      border: 2px solid #fff9e9;
+      border-radius: .32rem;
+      background: #ee646d;
+      color: white;
+      font: 1.5rem/1 Arial, sans-serif;
+      text-decoration: none;
+    }
+    .window-bar a:hover { background: #ba243c; }
+    .window-bar a:focus-visible { outline-color: white; }
+    :is(.section-heading, .grid, .path, .contact, .profile-content) {
+      margin: 0;
+      padding: clamp(1.2rem, 3vw, 3rem);
+    }
+    .section-heading { padding-bottom: 0; }
+    .card { padding: 1.1rem; border-radius: .55rem; }
+    .card h3 { font-size: 1.18rem; overflow-wrap: anywhere; }
+    :is(h1, h1 span, h2, .card h3) { color: var(--orange); }
+    body h1 { font-size: clamp(2.2rem, 4.2vw, 4.4rem); letter-spacing: -.045em; }
+    body h2 { font-size: clamp(1.85rem, 3vw, 3rem); }
+    .profile-content {
+      display: grid;
+      grid-template-columns: 30% minmax(0, 1fr);
+      align-items: center;
+      gap: 6%;
+    }
+    .profile-emblem { width: 100%; }
+    .intro { font-size: 1rem; }
+    .button { border-radius: 2rem; }
+    .contact .email { display: block; overflow-wrap: anywhere; margin-top: .5rem; }
+    .skill-browser {
+      display: grid;
+      grid-template-columns: minmax(11rem, 30%) minmax(0, 1fr);
+      border-block: 1px solid var(--line);
+    }
+    .skill-menu {
+      display: flex;
+      flex-direction: column;
+      gap: .38rem;
+      padding: 1rem .7rem;
+      background: color-mix(in srgb, var(--olive) 10%, var(--background));
+      border-right: 1px solid var(--line);
+    }
+    .skill-menu button {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .6rem .5rem;
+      border: 1px solid transparent;
+      border-radius: .45rem;
+      background: transparent;
+      color: var(--text);
+      font: 600 .93rem/1.2 Arial, sans-serif;
+      text-align: left;
+      cursor: pointer;
+    }
+    .skill-menu button:hover { border-color: var(--line); background: var(--surface); }
+    .skill-menu button[aria-selected="true"] {
+      background: var(--olive);
+      border-color: var(--ink);
+      color: white;
+      box-shadow: 0 2px var(--ink);
+    }
+    .skill-menu button { scroll-margin-top: 4rem; }
+    .skill-menu button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .skill-menu svg { width: 1.8rem; height: 1.8rem; flex: none; }
+    .skill-pane { padding: clamp(1.15rem, 2.4vw, 2rem); scroll-margin-top: 3.5rem; }
+    .skill-pane h3 { font-size: clamp(1.35rem, 2.25vw, 2rem); color: var(--orange); letter-spacing: -.04em; }
+    .skill-pane p { margin-top: .7rem; color: var(--muted); line-height: 1.5; }
+    .skill-pane .tags { margin-block: 1.1rem; }
+    .skill-pane .tags li {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: .35rem;
+      padding: .25rem .55rem;
+    }
+    .skill-example {
+      display: block;
+      padding: .9rem 1rem;
+      border: 1px solid var(--line);
+      border-left: .3rem solid var(--olive);
+      border-radius: .4rem;
+      background: var(--surface);
+      line-height: 1.45;
+      text-decoration: none;
+    }
+    .skill-example strong { display: block; color: var(--accent); margin-bottom: .3rem; }
+    .skill-example:hover { border-color: var(--accent); }
+    .skill-example:hover strong { text-decoration: underline; }
+    .skill-example:focus-visible { outline-offset: 2px; }
+    .skills-heading, .skills-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+    .skills-heading { padding: 1rem 1.4rem; }
+    .skills-heading h2 { font-size: clamp(1.65rem, 3vw, 2.2rem); }
+    .skills-footer { padding: .75rem 1.35rem; font: .85rem var(--mono); color: var(--muted); }
+    .skills-footer a { color: var(--accent); font-weight: bold; }
+    .project:focus { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .project { scroll-margin-block: 4.5rem 1.25rem; }
+    @media (max-width: 62rem) {
+      .skill-browser { display: block; }
+      .skill-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        padding: .6rem;
+      }
+      .skill-menu button { gap: .35rem; font-size: .82rem; padding: .45rem .3rem; }
+      .skill-menu svg { width: 1.35rem; height: 1.35rem; }
+    }
+    @media (max-width: 22rem) {
+      .skill-menu button { flex-direction: column; font-size: .76rem; }
+    }
+    @media (max-width: 48rem) {
+      body { --tile: min(16vw, 10svh); --dock: clamp(4rem, 15svh, 7rem); }
+      .wordmark { width: 86%; transform: none; }
+      .shortcut { width: 35%; }
+      .shortcut[href="#profil"], .shortcut[href="#contact"], .shortcut[href="#jeux"] { top: max(15%, 2.8rem); width: 30%; }
+      .shortcut[href="#profil"] { left: 0; }
+      .shortcut[href="#contact"] { right: 0; }
+      .shortcut[href="#jeux"] { left: 35%; }
+      #jeux { --from-x: 0vw; --from-y: -26vh; }
+      .shortcut[href="#projets"], .shortcut[href="#parcours"], .shortcut[href="#competences"] {
+        top: 65%; width: 30%; font-size: clamp(.74rem, 3.3vw, 1rem);
+      }
+      .shortcut[href="#projets"] { left: 0; }
+      .shortcut[href="#competences"] { width: 40%; left: 30%; }
+      .shortcut[href="#parcours"] { right: 0; }
+      #competences { --from-x: 0vw; --from-y: 20vh; }
+      #profil, #contact { --from-y: -26vh; }
+      #projets, #parcours { --from-y: 20vh; }
+      main section {
+        width: 94%;
+        top: calc((100dvh - var(--dock) - 1.75rem) / 2);
+        max-height: calc(100dvh - var(--dock) - 3.25rem);
+      }
+      #board { width: min(100%, max(10rem, calc(100dvh - var(--dock) - 21rem))); }
+      :is(.grid, .path, .profile-content) { grid-template-columns: 1fr; gap: 1rem; }
+      .profile-emblem { width: 6rem; }
+      .dock-link::after { display: none; }
+    }
+    @media (max-height: 31rem) and (min-width: 35rem) {
+      #jeux { top: calc((100dvh - var(--dock)) / 2); max-height: calc(100dvh - var(--dock) - 1.5rem); }
+      #board { width: min(100%, max(8rem, calc(100dvh - var(--dock) - 7rem))); }
+      #competences { width: min(94%, 46rem); }
+      .skills-heading { padding: .3rem .9rem; }
+      .skills-heading h2 { font-size: 1.3rem; }
+      .skill-browser { display: grid; grid-template-columns: 10rem minmax(0, 1fr); }
+      .skill-menu { display: flex; padding: .4rem; gap: .15rem; }
+      .skill-menu button { padding: .24rem; }
+      .skill-pane { padding: .75rem; }
+      .skill-pane h3 { font-size: 1.15rem; }
+      .shortcut[href="#competences"], .shortcut[href="#jeux"] { top: 63%; }
+    }
+    body.dark {
+      color-scheme: dark;
+      --background: #202725;
+      --surface: #2d3633;
+      --text: #fff6db;
+      --muted: #d3d9c8;
+      --line: #687365;
+      --accent: #d1dc96;
+      --olive: #47543e;
+      --ink: #0e1412;
+      --orange: #ffaf71;
+      background-image: linear-gradient(#abc69120 1px, transparent 1px),
+                        linear-gradient(90deg, #abc69120 1px, transparent 1px);
+    }
+    .dark .wordmark { color: #a4ad7e; }
+    .dark .dock { background: #394334e6; }
+    .dark :is(.shortcut, .dock-link) { color: var(--text); }
+    .dark main section { scrollbar-color: #88946b var(--surface); }
+    .desktop-tools {
+      position: absolute;
+      right: 2vw;
+      bottom: calc(var(--dock) / 2);
+      transform: translateY(50%);
+      display: flex;
+      gap: .45rem;
+    }
+    .tool {
+      display: grid;
+      place-items: center;
+      width: clamp(2.4rem, 3.5vw, 3.2rem);
+      aspect-ratio: 1;
+      padding: 0;
+      color: var(--text);
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: .65rem;
+      box-shadow: 0 3px var(--ink);
+      cursor: pointer;
+    }
+    .tool:hover { background: var(--accent); color: var(--background); }
+    .tool:active { transform: translateY(2px); box-shadow: 0 1px var(--ink); }
+    .tool:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    .tool svg { width: 58%; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .dark .moon, body:not(.dark) .sun { display: none; }
+    .shortcut, .window-bar { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+    .window-bar a { cursor: pointer; }
+    .shortcut.dragging, .dragging .window-bar { cursor: grabbing; }
+    .shortcut.dragging { z-index: 20; translate: none; transition: none; }
+    .switcher { position: relative; }
+    .switcher select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .switcher:focus-within { outline: 2px solid white; outline-offset: 3px; }
+    #window-count {
+      position: absolute; right: -.25rem; top: -.35rem; padding: .1rem .28rem;
+      border-radius: 1rem; color: white; background: var(--olive);
+      border: 1px solid var(--ink); font: bold .7rem/1 Arial, sans-serif; pointer-events: none;
+    }
+    .cat {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: clamp(3.2rem, 6vw, 5.4rem);
+      padding: 0;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+      z-index: 5;
+      filter: drop-shadow(0 3px 1px #201d1833);
+    }
+    .cat svg { display: block; width: 100%; overflow: visible; }
+    .cat:focus-visible { outline: 2px dashed var(--accent); }
+    .cat.meowing::before {
+      content: attr(data-reaction);
+      position: absolute;
+      bottom: 100%;
+      left: 0;
+      width: 100%;
+      font: bold .72rem/1.8 var(--mono);
+      border-radius: .45rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      pointer-events: none;
+    }
+    body.tinted {
+      --secondary: calc(var(--hue) + 52);
+      --background: oklch(96% .03 var(--hue));
+      --surface: oklch(99% .012 var(--hue));
+      --text: oklch(23% .04 var(--hue));
+      --muted: oklch(37% .05 var(--hue));
+      --line: oklch(72% .07 var(--hue));
+      --olive: oklch(43% .12 var(--hue));
+      --accent: oklch(40% .14 var(--hue));
+      --orange: oklch(45% .16 var(--secondary));
+      --grid-color: oklch(50% .08 var(--hue) / .25);
+      background-image: linear-gradient(var(--grid-color) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    }
+    body.dark.tinted {
+      --background: oklch(23% .05 var(--hue));
+      --surface: oklch(29% .055 var(--hue));
+      --text: oklch(96% .02 var(--hue));
+      --muted: oklch(84% .04 var(--hue));
+      --line: oklch(53% .08 var(--hue));
+      --accent: oklch(82% .13 var(--hue));
+      --orange: oklch(83% .13 var(--secondary));
+      --grid-color: oklch(75% .09 var(--hue) / .16);
+    }
+    .tinted .dock { background: oklch(58% .1 var(--hue) / .9); border-color: var(--olive); }
+    .dark.tinted .dock { background: oklch(33% .075 var(--hue) / .94); }
+    .tinted .wordmark { color: var(--accent); }
+    .tinted .shortcut[href="#profil"] use { color: var(--olive); }
+    .tinted .motion-toggle { border-color: var(--accent); }
+    .tinted .motion-toggle:not(:has(:checked)), .tinted .tool:not(:hover) {
+      background: color-mix(in oklch, var(--surface), var(--accent) 15%);
+    }
+    .tinted main section { scrollbar-color: var(--accent) var(--surface); }
+    .tinted #terminal {
+      --shell-bg: oklch(20% .055 var(--hue));
+      --user-color: oklch(87% .15 var(--secondary));
+      --path-color: oklch(80% .12 var(--hue));
+    }
+    .tinted #terminal .window-bar { background: oklch(31% .07 var(--hue)); }
+    @media (prefers-reduced-motion: no-preference) {
+      .shortcut[href="#profil"] use, .wordmark { transition: color .35s; }
+      .window-bar, .dock, .motion-toggle, .tool { transition: background-color .35s; }
+    }
+    #terminal, #cv { --from-x: 17vw; --from-y: 40vh; }
+    #terminal {
+      --shell-bg: #300a24;
+      --user-color: #8ae234;
+      --path-color: #8fc5ff;
+      background: var(--shell-bg);
+      border: 1px solid #141414;
+      border-radius: .65rem;
+      box-shadow: 0 14px 40px #12091155;
+      scrollbar-color: #887583 var(--shell-bg);
+    }
+    #terminal.maximized {
+      width: calc(100% - 1rem);
+      height: calc(100dvh - var(--dock) - 1rem);
+      max-height: none;
+      top: calc((100dvh - var(--dock)) / 2) !important;
+      left: 50% !important;
+    }
+    #terminal .window-bar {
+      background: #303030;
+      color: #fafafa;
+      font: 600 .9rem/1.2 system-ui, sans-serif;
+      border-bottom: 1px solid #101010;
+      padding: .55rem .7rem;
+    }
+    #terminal.maximized .window-bar { cursor: default; }
+    .terminal-controls { display: flex; gap: .45rem; }
+    .terminal-controls :is(button,a) {
+      display: grid;
+      place-items: center;
+      width: 1.65rem;
+      height: 1.65rem;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #494949;
+      color: white;
+      cursor: pointer;
+      font: 1.1rem/1 Arial, sans-serif;
+      text-decoration: none;
+    }
+    .terminal-controls :is(button,a):hover { background: #676767; }
+    #maximize::before { content: ""; width: .56rem; height: .56rem; border: 1.5px solid currentColor; }
+    .maximized #maximize::before { box-shadow: 2px -2px 0 -1px #494949, 2px -2px currentColor; }
+    #terminal .terminal-controls .quit { background: #e95420; }
+    .console {
+      min-height: min(45dvh, 26rem);
+      color: #f7f4f6;
+      padding: .7rem .85rem;
+      cursor: text;
+      font: 1rem/1.38 "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+      overflow-wrap: anywhere;
+    }
+    .console strong, .shell-user { color: var(--user-color); font-weight: bold; }
+    .shell-path { color: var(--path-color); font-weight: bold; }
+    #output { white-space: pre-wrap; }
+    .prompt { display: flex; gap: 1ch; align-items: baseline; flex-wrap: wrap; }
+    .entry { position: relative; flex: 1; min-width: 6ch; }
+    .prompt input {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: white;
+      caret-color: white;
+      font: inherit;
+      border-radius: 0;
+    }
+    .prompt input:focus { outline: none; }
+    .entry.block-caret input:focus { caret-color: transparent; }
+    .entry.block-caret:focus-within::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      top: .08em;
+      left: var(--cursor, 0px);
+      height: 1.2em;
+      width: 1ch;
+      background: #f7f4f6;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .entry:focus-within::after { animation: blink 1.1s steps(2, jump-none) infinite; }
+      @keyframes blink { to { opacity: 0; } }
+    }
+    .console-tools { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+    @media (hover: hover) and (pointer: fine) {
+      #shell .console-tools { display: none; }
+    }
+    .console-tools button {
+      cursor: pointer;
+      background: var(--shell-bg, var(--surface));
+      color: inherit;
+      font: .9rem var(--mono);
+      border: 1px solid var(--path-color, var(--line));
+      padding: .5rem .75rem;
+      border-radius: .4rem;
+    }
+    .console-tools button:hover { background: var(--user-color, var(--accent)); color: var(--shell-bg, var(--background)); }
+    .pdf-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; padding: .6rem 1rem; font-size: .9rem; }
+    #cv iframe { display: block; width: 100%; height: max(12rem, calc(100dvh - var(--dock) - 9rem)); border: 0; }
+    .cat.left svg { transform: scaleX(-1); }
+    .walking .paw { animation: stride .34s ease-in-out infinite alternate; }
+    .walking .paw.back { animation-delay: -.34s; }
+    .walking .cat-head { animation: nod .34s ease-in-out infinite alternate; }
+    .walking .tail { transform-origin: 27px 32px; animation: wag .65s ease-in-out infinite alternate; }
+    @keyframes stride { from { transform: translate(-3px, -2px); } to { transform: translate(3px, 0); } }
+    @keyframes nod { to { transform: translateY(1.7px); } }
+    @keyframes wag { to { transform: rotate(15deg); } }
+    @media (max-width: 48rem) {
+      .dock { justify-content: flex-start; padding-left: 2vw; gap: 1.5vw; }
+      .dock-link svg { width: min(11vw, 10svh); height: min(11vw, 10svh); }
+      .desktop-tools { right: 3vw; gap: .3rem; }
+      .tool { width: clamp(1.9rem, 10vw, 2.6rem); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .window-bar, .dock, .wordmark { transition: none; }
+      body:not(:has(#enable-motion:checked)) :is(main section, .shortcut, .dock-link, .shortcut svg, .dock-link svg, .folder-front),
+      body:not(:has(#enable-motion:checked)) .shortcut::before {
+        animation: none !important;
+        transition: none !important;
+      }
+      body:not(:has(#enable-motion:checked)) :is(.shortcut, .dock-link):hover { translate: none; }
+      body:not(:has(#enable-motion:checked)) :is(.shortcut, .dock-link):active svg { transform: none; }
+    }
+  </style>
+</head>
+<body id="accueil">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="folder" viewBox="0 0 100 100">
+        <g stroke="#23252a" stroke-linejoin="round" stroke-width="2.6">
+          <path fill="#ffeb51" d="M3 89V17Q3 10 10 10H43Q49 10 49 17V23H82Q88 23 88 29V89Z"/>
+          <path fill="none" stroke-width="1.2" stroke-linecap="round" d="M8 28V18Q8 15 11 15H31M35 15h3m5 0 1 4"/>
+          <path fill="#fffef5" stroke-width="1.5" d="M10 80V34H81V80Z"/>
+        </g>
+      </symbol>
+      <symbol id="folder-front" viewBox="0 0 100 100">
+        <g stroke="#23252a" stroke-linejoin="round" stroke-width="2.6">
+          <path fill="#fff5a9" d="M3 89 15 36H99L86 89Z"/>
+          <path fill="#81aeda" stroke-width="1.5" d="M24 43H54L51 55H21Z"/>
+        </g>
+      </symbol>
+      <symbol id="tile" viewBox="0 0 100 100">
+        <rect x="2" y="2" width="96" height="96" rx="18" fill="currentColor" stroke="#23252a" stroke-width="3"/>
+        <rect x="8" y="8" width="84" height="84" rx="13" fill="none" stroke="#23252a" stroke-width="1.5" stroke-dasharray="53 5 3 6 90 5 3 5 125 45"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="desktop">
+    <label class="motion-toggle"><input type="checkbox" id="enable-motion">Activer les animations</label>
+    <nav class="wallpaper" aria-label="Bureau de Rayan Belhassen">
+      <svg class="wordmark" viewBox="0 0 705 110" role="img" aria-label="Portfolio de Rayan Belhassen">
+        <g fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M6 103V7H44a26 26 0 0 1 0 52H6"/>
+          <rect x="88" y="5" width="65" height="100" rx="32.5"/>
+          <path d="M179 103V7H216a26 26 0 0 1 0 52H193m22 0 28 44M264 7H330M297 7V103M355 103V7H420M355 55H404"/>
+          <rect x="442" y="5" width="65" height="100" rx="32.5"/>
+          <path d="M533 7V103H593M613 7V103"/>
+          <rect x="634" y="5" width="65" height="100" rx="32.5"/>
+        </g>
+      </svg>
+      <a class="shortcut" href="#profil">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#tile" color="#676c47"/><path d="M32 80V29H45V37Q51 26 68 28V42Q46 40 46 58V80Z" fill="#fffdf3" stroke="#23252a" stroke-width="2"/></svg>
+        Profil
+      </a>
+      <a class="shortcut" href="#projets"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#folder"/><use class="folder-front" href="#folder-front"/></svg>Projets</a>
+      <a class="shortcut" href="#competences"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#folder"/><use class="folder-front" href="#folder-front"/></svg>Compétences</a>
+      <a class="shortcut" href="#contact"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#folder"/><use class="folder-front" href="#folder-front"/></svg>Contact</a>
+      <a class="shortcut" href="#parcours"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#folder"/><use class="folder-front" href="#folder-front"/></svg>Parcours</a>
+      <a class="shortcut" href="#jeux">
+        <svg aria-hidden="true" viewBox="0 0 100 100">
+          <use href="#folder"/><use class="folder-front" href="#folder-front"/>
+          <g stroke="#23252a" stroke-width="2.6" stroke-linejoin="round">
+            <path d="M37 48h26q9 0 12 13l3 13q0 11-10 5l-9-9H41l-9 9q-10 6-10-5l3-13q3-13 12-13Z" fill="#bba0ed"/>
+            <path d="M32 60h12m-6-6v12" stroke-width="4"/>
+            <circle cx="60" cy="62" r="3" fill="#fff"/><circle cx="68" cy="57" r="3" fill="#ff8678"/>
+          </g>
+        </svg>Jeux
+      </a>
+    </nav>
+    <nav class="dock" aria-label="Liens et outils">
+      <a class="dock-link" href="https://www.linkedin.com/in/rayan-belhassen-459580289/" aria-label="LinkedIn">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#tile" color="#499ac1"/><g fill="#fffbee" stroke="#23252a" stroke-width="1.5"><circle cx="30" cy="31" r="5.5"/><path d="M25 42H35V72H25ZM43 42H53V46Q57 40 64 41Q76 41 76 55V72H66V55Q66 49 60 49Q53 49 53 57V72H43Z"/></g></svg>
+      </a>
+      <a class="dock-link" href="https://github.com/RayanVSS" aria-label="GitHub">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#tile" color="#363b42"/><path fill="#f3efd9" stroke="#23252a" stroke-width="1.5" d="M26 38Q24 31 27 22L40 28Q50 26 60 28L73 22Q76 31 74 38Q81 45 78 55Q76 67 59 69Q63 72 62 81H39V76Q29 79 24 72Q20 65 16 65Q23 61 29 69Q32 73 40 70L42 68Q22 66 21 51Q20 44 26 38Z"/></svg>
+      </a>
+      <a class="dock-link" href="#cv" aria-label="Mon CV (PDF)">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <use href="#tile" color="#3676b9"/>
+          <path d="M27 19H60L74 33V81H27Z" fill="#fffbee" stroke="#23252a" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M60 19V33H74" fill="#9ec6e8" stroke="#23252a" stroke-width="2.5"/>
+          <path d="M47 41a8 8 0 1 0 0 12m6-12 5 14 6-14" fill="none" stroke="#25486a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M37 64h27m-27 7h20" stroke="#64788b" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <a class="dock-link" href="#terminal" aria-label="Terminal" title="Terminal">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <use href="#tile" color="#23352d"/>
+          <path d="m24 32 19 18-19 18m27 0h24" stroke="#b7ee94" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </a>
+    </nav>
+    <div class="desktop-tools">
+      <label class="tool switcher" title="Changer de fenêtre">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="13" height="13" rx="2"/><path d="M16 8h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-3M3 7h13"/></svg>
+        <select id="windows" aria-label="Changer de fenêtre">
+          <option value="accueil">Afficher le bureau</option>
+          <option value="profil">Profil</option><option value="projets">Projets</option>
+          <option value="competences">Compétences</option><option value="parcours">Parcours</option>
+          <option value="contact">Contact</option><option value="jeux">Jeux</option>
+          <option value="cv">CV (PDF)</option><option value="terminal">Terminal</option>
+        </select>
+        <span id="window-count" aria-hidden="true"></span>
+      </label>
+      <button class="tool" id="theme" type="button" aria-label="Thème sombre" aria-pressed="false" title="Thème sombre">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+      <button class="tool" id="reset" type="button" aria-label="Ranger le bureau" title="Ranger le bureau">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg>
+      </button>
+      <button class="tool" id="pet" type="button" aria-label="Afficher le chat" aria-pressed="true" title="Masquer le chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10 3 3l6 3q3-1 6 0l6-3-1 7c5 14-21 14-16 0Z"/><path d="M8 11v1m8-1v1m-5 2h2l-1 1Z"/></svg>
+      </button>
+    </div>
+    <button class="cat" type="button" aria-label="Faire miauler le chat et changer les couleurs du bureau" title="Miaou !">
+      <svg viewBox="0 0 80 54" fill="#ef9b48" stroke="#382d29" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <g class="tail" fill="none">
+          <path stroke-width="9" d="M26 34Q7 34 8 16Q8 8 14 9"/>
+          <path stroke="#ef9b48" stroke-width="4.5" d="M26 34Q7 34 8 16Q8 8 14 9"/>
+          <path stroke="#fff1ce" stroke-width="4.5" d="M9 12Q10 8 14 9"/>
+        </g>
+        <path class="paw back" fill="#bd692f" d="M28 34v13h9V34Zm21 0v13h9V34Z"/>
+        <rect x="18" y="23" width="43" height="20" rx="10"/>
+        <path class="paw" d="M22 36v12h9v-6m12-2v8h9V37"/>
+        <path stroke="#a9572d" d="M30 25v6m6-6v4"/>
+        <g class="cat-head">
+          <path d="M46 23 47 7l9 8q5-2 10 0l8-8 1 16c5 22-35 22-29 0Z"/>
+          <path d="m50 14 3 3-4 2m22-5-3 3 4 2" fill="#ef998d" stroke="none"/>
+          <ellipse cx="62" cy="32" rx="9" ry="5" fill="#ffefc9" stroke="none"/>
+          <path d="M56 25v2m13-2v2m-8 3h2l-1 1Z"/>
+          <path stroke-width="1.3" d="M53 30 43 29m10 4-9 2m26-5 9-2m-9 5 8 2"/>
+        </g>
+      </svg>
+    </button>
+  </div>
+  <main>
+    <section id="jeux" aria-label="Jeux : Snake">
+      <div class="window-bar">C:\RAYAN\jeux\snake<a href="#accueil" aria-label="Fermer le jeu">×</a></div>
+      <div class="arcade">
+        <div class="scoreboard"><h2>SNAKE</h2><span>Score <b id="score">0</b></span><span>Record <b id="best">0</b></span></div>
+        <canvas id="board" width="320" height="320" aria-label="Serpent et trois pommes sur une grille de 16 cases de côté"></canvas>
+        <p id="game-status" role="status">Attrape les pommes avec les flèches ou en glissant sur la grille.</p>
+        <div class="game-controls">
+          <div class="arrows">
+            <button data-dir="3" aria-label="Haut"></button>
+            <button data-dir="2" aria-label="Gauche"></button>
+            <button data-dir="1" aria-label="Bas"></button>
+            <button data-dir="0" aria-label="Droite"></button>
+          </div>
+          <button id="play">Jouer</button>
+        </div>
+      </div>
+    </section>
+    <section id="terminal" aria-label="Terminal du portfolio">
+      <div class="window-bar">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true">
+          <rect x="1" y="2" width="18" height="16" rx="3"/><path d="m5 7 3 3-3 3m5 0h5" stroke-width="1.5"/>
+        </svg>
+        rayan@portfolio: ~
+        <div class="terminal-controls">
+          <a href="#accueil" aria-label="Réduire le terminal" title="Réduire">−</a>
+          <button type="button" id="maximize" aria-label="Agrandir le terminal" title="Agrandir"></button>
+          <a class="quit" href="#accueil" aria-label="Fermer le terminal" title="Fermer">×</a>
+        </div>
+      </div>
+      <div class="console">
+        <div id="welcome">Portfolio de Rayan Belhassen<br>CV : <strong>open cv.pdf</strong> · Aide : <strong>help</strong> · Complétion : Tab<br><br></div>
+        <div id="output" role="log" aria-live="polite"></div>
+        <form id="shell">
+          <label class="prompt">
+            <span id="prompt-prefix"><span class="shell-user">rayan@portfolio</span>:<span class="shell-path">~</span>$</span>
+            <span class="entry"><input id="command" aria-label="Commande" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" enterkeyhint="go"></span>
+          </label>
+          <div class="console-tools">
+            <button type="button" id="complete">Tab ↹</button>
+            <button type="submit">Entrée ↵</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section id="cv" aria-label="CV de Rayan Belhassen">
+      <div class="window-bar">~/cv.pdf<a href="#accueil" aria-label="Fermer le CV">×</a></div>
+      <div class="pdf-links">
+        <a href="/portfolio/cv.pdf" target="_blank" rel="noopener">Ouvrir dans un onglet ↗</a>
+        <a href="/portfolio/cv.pdf" download="Rayan-Belhassen-CV.pdf">Télécharger le PDF ↓</a>
+      </div>
+      <iframe title="CV de Rayan Belhassen au format PDF"></iframe>
+    </section>
+    <section id="profil" aria-labelledby="titre">
+      <div class="window-bar">C:\RAYAN\profil<a href="#accueil" aria-label="Fermer le profil">×</a></div>
+      <div class="profile-content">
+        <svg class="profile-emblem" viewBox="0 0 160 160" aria-hidden="true">
+          <circle cx="80" cy="80" r="79" fill="#ded9bd"/>
+          <g stroke="#272723" stroke-width="3" stroke-linejoin="round">
+            <rect x="32" y="33" width="96" height="81" rx="8" fill="#f5ebd2"/>
+            <rect x="42" y="43" width="76" height="51" rx="7" fill="#414b3c"/>
+            <path d="M43 114H117L135 130H25Z" fill="#b9b499"/>
+            <path d="M53 120H105M42 126H117M93 104H115"/>
+            <path d="M54 57 67 68 54 79M75 79H96" fill="none" stroke="#c1f597" stroke-width="5"/>
+            <circle cx="47" cy="104" r="3" fill="#e48948"/>
+          </g>
+        </svg>
+      <div>
+        <p class="eyebrow">Université Paris Cité · Informatique</p>
+        <h1 id="titre">Rayan <span>Belhassen</span></h1>
+        <p class="intro">En <strong>master Langages et Programmation</strong>, j’étudie la sémantique des langages et la programmation fonctionnelle. J’aime comprendre comment un programme s’exécute, du code source aux instructions du processeur.</p>
+        <div class="actions">
+          <a class="button" href="#projets">Mes projets <span aria-hidden="true">→</span></a>
+          <a class="button button-outline" href="#competences">Compétences</a>
+          <a class="button button-outline" href="https://github.com/RayanVSS">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="projets" aria-labelledby="titre-projets">
+      <div class="window-bar">C:\RAYAN\projets<a href="#accueil" aria-label="Fermer les projets">×</a></div>
+      <div class="section-heading">
+        <h2 id="titre-projets">Projets</h2>
+        <p>Quatre projets auxquels j’ai contribué, de la compilation à la simulation de foule.</p>
+      </div>
+      <div class="grid">
+        <article class="card project" id="flap" tabindex="-1">
+          <p class="eyebrow">Compilation</p>
+          <h3>The-Flap-Compiler</h3>
+          <p>Un compilateur en OCaml qui traduit Hopix en assembleur x86-64 en passant par plusieurs langages intermédiaires. Le dépôt comprend la compilation du filtrage par motifs et une suite de tests pour les différentes étapes.</p>
+          <ul class="tags" aria-label="Technologies"><li>OCaml</li><li>Hopix</li><li>x86-64</li></ul>
+          <a class="project-link" href="https://github.com/RayanVSS/The-Flap-Compiler" aria-label="The-Flap-Compiler sur GitHub">Voir sur GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="card project" id="fsh" tabindex="-1">
+          <p class="eyebrow">Programmation système</p>
+          <h3>FSH</h3>
+          <p>Un shell Unix en C avec pipelines, redirections, historique et autocomplétion. Ses boucles peuvent parcourir récursivement des fichiers et traiter plusieurs entrées en parallèle.</p>
+          <ul class="tags" aria-label="Technologies"><li>C</li><li>Linux</li><li>POSIX</li></ul>
+          <a class="project-link" href="https://github.com/RayanVSS/FSH" aria-label="FSH sur GitHub">Voir sur GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="card project" id="ono" tabindex="-1">
+          <p class="eyebrow">Automate cellulaire</p>
+          <h3>ono-JYFR</h3>
+          <p>Le Jeu de la vie de Conway en WebAssembly, avec une interface OCaml et une version web. Le moteur peut générer une grille initiale qui respecte une contrainte, comme l’apparition d’un motif à la génération suivante.</p>
+          <ul class="tags" aria-label="Technologies"><li>WebAssembly</li><li>OCaml</li></ul>
+          <a class="project-link" href="https://github.com/ZairKSM/ono-JYFR" aria-label="ono-JYFR sur GitHub">Voir sur GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="card project" id="crowdevac" tabindex="-1">
+          <p class="eyebrow">Simulation</p>
+          <h3>CrowdEvac</h3>
+          <p>Dans un bâtiment à plusieurs étages, les agents cherchent une sortie avec l’algorithme A*. Le coût du trajet évolue avec le danger et la densité de la foule. L’interface SFML permet de revoir chaque évacuation.</p>
+          <ul class="tags" aria-label="Technologies"><li>C++</li><li>SFML</li><li>Simulation</li></ul>
+          <a class="project-link" href="https://moule.informatique.univ-paris-diderot.fr/bencheik/belhassen-bencheikh-pprog-2025" aria-label="Dépôt universitaire de CrowdEvac">Voir le dépôt universitaire <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section id="competences" aria-labelledby="titre-competences">
+      <div class="window-bar">C:\RAYAN\compétences<a href="#accueil" aria-label="Fermer les compétences">×</a></div>
+      <div class="skills-heading">
+        <h2 id="titre-competences">Compétences</h2>
+        <a class="project-link" href="#cv">Mon CV (PDF) ↗</a>
+      </div>
+      <div class="skill-browser">
+        <div class="skill-menu" role="tablist" aria-label="Domaines de compétences">
+          <button role="tab" id="tab-compile" aria-controls="skill-compile" aria-selected="true">
+            <svg viewBox="0 0 32 32" aria-hidden="true" stroke="#262930" stroke-width="2" stroke-linejoin="round"><rect x="2" y="3" width="28" height="26" rx="5" fill="#ffc47d"/><path d="m10 11-5 5 5 5m12-10 5 5-5 5M18 8l-4 16" fill="none"/></svg>
+            Compilation
+          </button>
+          <button role="tab" id="tab-func" aria-controls="skill-func" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 32 32" aria-hidden="true" stroke="#262930" stroke-width="2"><circle cx="16" cy="16" r="14" fill="#deb9ef"/><path d="M10 7q4 0 5 5l6 12m-5-10L9 24" fill="none" stroke-width="3" stroke-linecap="round"/></svg>
+            Fonctionnel
+          </button>
+          <button role="tab" id="tab-unix" aria-controls="skill-unix" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 32 32" aria-hidden="true" stroke="#262930" stroke-width="2"><rect x="2" y="4" width="28" height="24" rx="4" fill="#9cd5b3"/><path d="M2 10h28M8 14l5 5-5 5m8-1h8" fill="none"/></svg>
+            Système
+          </button>
+          <button role="tab" id="tab-model" aria-controls="skill-model" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 32 32" aria-hidden="true" stroke="#262930" stroke-width="2" stroke-linejoin="round"><path fill="#9bc9f3" d="M16 2 29 9v14l-13 7-13-7V9Z"/><path d="m3 9 13 7 13-7m-13 7v14" fill="none"/></svg>
+            Objet &amp; threads
+          </button>
+          <button role="tab" id="tab-web" aria-controls="skill-web" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 32 32" aria-hidden="true" stroke="#262930" stroke-width="2"><circle cx="16" cy="16" r="14" fill="#f3a5ab"/><ellipse cx="16" cy="16" rx="6" ry="14" fill="none"/><path d="M3 11h26M3 21h26"/></svg>
+            Web &amp; données
+          </button>
+          <button role="tab" id="tab-tools" aria-controls="skill-tools" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 32 32" aria-hidden="true" stroke="#262930" stroke-width="2" stroke-linejoin="round"><path fill="#f9da79" d="M3 10h26v17H3z"/><path fill="none" d="M10 10V5h12v5M3 17h26"/><rect x="13" y="14" width="6" height="7" fill="#fff3cf"/></svg>
+            Outils
+          </button>
+        </div>
+        <article class="skill-pane" role="tabpanel" id="skill-compile" aria-labelledby="tab-compile" tabindex="0">
+          <h3>Du code source à l’assembleur</h3>
+          <p>Je pars de la grammaire d’un langage pour construire son arbre syntaxique, vérifier les types et traduire les expressions en instructions plus simples.</p>
+          <ul class="tags"><li>OCaml</li><li>Menhir</li><li>Grammaires LL/LR</li><li>AST</li><li>x86-64</li></ul>
+          <a class="skill-example" href="#projets" data-project="flap"><strong>The-Flap-Compiler →</strong>Comment traduire une expression Hopix en assembleur en passant par plusieurs langages intermédiaires ?</a>
+        </article>
+        <article class="skill-pane" role="tabpanel" id="skill-func" aria-labelledby="tab-func" tabindex="0" hidden>
+          <h3>Programmation fonctionnelle</h3>
+          <p>En OCaml, je décris les différentes formes d’une donnée avec des types algébriques. Le filtrage par motifs permet ensuite de traiter chaque cas, par exemple pour parcourir un arbre d’expressions.</p>
+          <ul class="tags"><li>OCaml</li><li>Récursivité</li><li>Fonctions d’ordre supérieur</li><li>Monades</li><li>Zippers</li></ul>
+          <a class="skill-example" href="#projets" data-project="ono"><strong>ono-JYFR →</strong>Le Jeu de la vie associe une simulation WebAssembly à une interface graphique en OCaml.</a>
+        </article>
+        <article class="skill-pane" role="tabpanel" id="skill-unix" aria-labelledby="tab-unix" tabindex="0" hidden>
+          <h3>Systèmes Unix et réseaux</h3>
+          <p>Je travaille en C avec les processus, les signaux et les descripteurs de fichiers. Pour faire communiquer deux programmes, j’utilise des tubes sous Unix ou des sockets sur le réseau.</p>
+          <ul class="tags"><li>C</li><li>Linux</li><li>POSIX</li><li>Bash</li><li>TCP / UDP</li><li>IPC</li></ul>
+          <a class="skill-example" href="#projets" data-project="fsh"><strong>FSH →</strong>Dans ce shell, la sortie d’une commande peut alimenter la suivante ou être redirigée vers un fichier.</a>
+        </article>
+        <article class="skill-pane" role="tabpanel" id="skill-model" aria-labelledby="tab-model" tabindex="0" hidden>
+          <h3>Modélisation et concurrence</h3>
+          <p>Je structure mes programmes en C++ et Java autour d’objets et d’interfaces. Quand plusieurs tâches partagent des données, je synchronise leurs accès.</p>
+          <ul class="tags"><li>C++</li><li>Java 17</li><li>Polymorphisme</li><li>Généricité</li><li>Threads</li></ul>
+          <a class="skill-example" href="#projets" data-project="crowdevac"><strong>CrowdEvac →</strong>Chaque agent cherche une issue dans un bâtiment où le danger évolue au fil de la simulation.</a>
+        </article>
+        <article class="skill-pane" role="tabpanel" id="skill-web" aria-labelledby="tab-web" tabindex="0" hidden>
+          <h3>Web et bases de données</h3>
+          <p>Je développe des interfaces web et des API en JavaScript. Pour les données relationnelles, je conçois les tables et leurs contraintes, puis j’écris les requêtes SQL.</p>
+          <ul class="tags"><li>HTML / CSS</li><li>JavaScript</li><li>Node.js</li><li>Express</li><li>Python</li><li>SQL</li></ul>
+          <a class="skill-example" href="#terminal"><strong>Essayer le terminal →</strong>Sur ce bureau, JavaScript gère l’historique, la complétion avec Tab et l’ouverture du CV.</a>
+        </article>
+        <article class="skill-pane" role="tabpanel" id="skill-tools" aria-labelledby="tab-tools" tabindex="0" hidden>
+          <h3>Compilation, tests et débogage</h3>
+          <p>J’utilise Git pour suivre les modifications et travailler en équipe, Dune pour compiler et tester les projets OCaml, et strace pour observer les appels système sous Linux.</p>
+          <ul class="tags"><li>Git</li><li>Dune</li><li>GCC</li><li>Make</li><li>strace</li><li>Gradle</li><li>Maven</li><li>npm</li></ul>
+          <a class="skill-example" href="https://github.com/RayanVSS/The-Flap-Compiler/tree/main/tests"><strong>Tests du compilateur ↗</strong>Consulter les cas de test sur GitHub, de l’analyse syntaxique à la génération de code.</a>
+        </article>
+      </div>
+      <div class="skills-footer"><span id="skill-position">1 / 6</span><a href="#projets">Tous les projets →</a></div>
+    </section>
+
+    <section id="parcours" aria-labelledby="titre-parcours">
+      <div class="window-bar">C:\RAYAN\parcours<a href="#accueil" aria-label="Fermer le parcours">×</a></div>
+      <div class="section-heading">
+        <h2 id="titre-parcours">Parcours</h2>
+      </div>
+      <div class="path">
+        <div>
+          <h3>Université Paris Cité</h3>
+          <ul class="path-list">
+            <li>
+              <span class="eyebrow"><time datetime="2025">2025</time> – aujourd’hui</span>
+              <strong>Master Langages et Programmation · M2</strong>
+            </li>
+            <li>
+              <span class="eyebrow"><time datetime="2022">2022</time> – <time datetime="2025">2025</time></span>
+              <strong>Licence Informatique</strong>
+              <span>Parcours Informatique fondamentale</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Certifications</h3>
+          <ul class="path-list">
+            <li><strong>Oracle</strong><span>Oracle Cloud Infrastructure 2025 AI Foundations Associate</span></li>
+            <li><strong>DataCamp</strong><span>GitHub Foundations, Intermediate GitHub Concepts, AI Engineer for Developers Associate et Python Data Associate</span></li>
+            <li><strong>CodinGame</strong><span>Certification OCaml</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="titre-contact">
+      <div class="window-bar">C:\RAYAN\contact<a href="#accueil" aria-label="Fermer le contact">×</a></div>
+      <div class="contact">
+        <div>
+          <h2 id="titre-contact">Échangeons</h2>
+          <p class="contact-copy">Une question sur un projet ou une proposition de collaboration ?</p>
+          <a class="email" href="mailto:rayanbelhassen7@gmail.com">rayanbelhassen7@gmail.com</a>
+          <p>Discord : <strong>rayanvss</strong></p>
+        </div>
+        <div class="actions">
+          <a class="button" href="mailto:rayanbelhassen7@gmail.com">M’écrire <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="https://www.linkedin.com/in/rayan-belhassen-459580289/">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script id="desktop-script">
+    const $ = selector => document.querySelector(selector);
+    const desktop = $('.wallpaper');
+    const theme = $('#theme');
+    const pet = $('#pet');
+    const cat = $('.cat');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const motion = $('#enable-motion');
+    const clamp = (n, max) => Math.max(0, Math.min(n, max));
+    function preference(key, value) {
+      try {
+        const name = 'portfolio.' + key;
+        if (value === undefined) return localStorage.getItem(name);
+        localStorage.setItem(name, value);
+      } catch { /* Le bureau reste utilisable sans stockage local. */ }
+    }
+
+    function setTheme(dark) {
+      document.body.classList.toggle('dark', dark);
+      theme.setAttribute('aria-pressed', String(dark));
+      theme.title = dark ? 'Passer au thème clair' : 'Passer au thème sombre';
+      $('meta[name="theme-color"]').content = getComputedStyle(document.body).backgroundColor;
+    }
+    setTheme(preference('theme') === 'dark');
+    theme.onclick = () => {
+      const dark = !document.body.classList.contains('dark');
+      setTheme(dark);
+      drawBoard();
+      preference('theme', dark ? 'dark' : 'light');
+    };
+
+    // Positions relatives à l’espace disponible, hors barre des raccourcis.
+    const positions = new Map();
+    function room(element) {
+      return {
+        x: Math.max(0, desktop.clientWidth - element.offsetWidth),
+        y: Math.max(0, desktop.clientHeight - element.offsetHeight)
+      };
+    }
+    function place(element, x, y) {
+      const pane = element.matches('section');
+      element.style.left = `${x + (pane ? element.offsetWidth / 2 : 0)}px`;
+      element.style.top = `${y + (pane ? element.offsetHeight / 2 : 0)}px`;
+      element.style.right = 'auto';
+    }
+    function restorePositions() {
+      for (const [element, position] of positions) {
+        if (!element.offsetWidth) continue;
+        const max = room(element);
+        place(element, position.x * max.x, position.y * max.y);
+      }
+    }
+    $('#reset').onclick = () => {
+      for (const element of positions.keys()) {
+        for (const key of ['left', 'top', 'right']) element.style.removeProperty(key);
+      }
+      positions.clear();
+    };
+    const layoutObserver = new ResizeObserver(restorePositions);
+    layoutObserver.observe(desktop);
+
+    const tabs = [...document.querySelectorAll('.skill-menu [role="tab"]')];
+    function selectSkill(index, clicked = false) {
+      tabs.forEach((tab, i) => {
+        const selected = i === index;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+      });
+      $('#skill-position').textContent = `${index + 1} / ${tabs.length}`;
+      tabs[index].focus({preventScroll: true});
+      const pane = document.getElementById(tabs[index].getAttribute('aria-controls'));
+      if (clicked && pane.getBoundingClientRect().top > $('#competences').getBoundingClientRect().bottom - 100) {
+        pane.scrollIntoView({block: 'start'});
+      } else tabs[index].scrollIntoView({block: 'nearest'});
+    }
+    tabs.forEach((tab, i) => {
+      tab.onclick = () => selectSkill(i, true);
+      tab.onkeydown = event => {
+        const step = matchMedia('(max-width: 62rem)').matches ? 2 : 1;
+        const next = {
+          ArrowDown: i + step, ArrowUp: i - step,
+          ArrowRight: i + 1, ArrowLeft: i - 1,
+          Home: 0, End: tabs.length - 1
+        }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        selectSkill((next + tabs.length) % tabs.length);
+      };
+    });
+
+    // L’adresse désigne la fenêtre active. Les autres gardent leur contenu et leur position.
+    const stack = [];
+    const windows = $('#windows');
+    const panes = [...document.querySelectorAll('main section')];
+    const front = () => stack.at(-1);
+    function syncWindows() {
+      for (const pane of panes) {
+        const index = stack.indexOf(pane);
+        pane.classList.toggle('open', index !== -1);
+        pane.classList.toggle('front', pane === front());
+        if (index !== -1) pane.style.zIndex = 6 + index;
+      }
+      windows.value = front()?.id || 'accueil';
+      for (const option of windows.options) {
+        option.dataset.name ??= option.textContent;
+        const open = stack.some(pane => pane.id === option.value);
+        option.textContent = (open ? '● ' : '') + option.dataset.name;
+      }
+      $('#window-count').textContent = stack.length;
+      if (front() !== $('#jeux')) pauseGame();
+      restorePositions();
+    }
+    function raise(pane) {
+      if (front() === pane) return;
+      if (front()?.contains(document.activeElement)) document.activeElement.blur();
+      const index = stack.indexOf(pane);
+      if (index !== -1) stack.splice(index, 1);
+      stack.push(pane);
+      syncWindows();
+      if (index === -1 && stack.length > 1 && !positions.has(pane) && innerWidth > 768) {
+        const max = room(pane);
+        const offset = [0, 34, -34, 68, -68][(stack.length - 1) % 5];
+        const x = clamp(max.x / 2 + offset, max.x);
+        const y = clamp(max.y / 2 + offset, max.y);
+        positions.set(pane, {x: max.x ? x / max.x : .5, y: max.y ? y / max.y : .5});
+        place(pane, x, y);
+      }
+    }
+    function closePane(pane) {
+      const index = stack.indexOf(pane);
+      if (index === -1) return;
+      stack.splice(index, 1);
+      syncWindows();
+      history.replaceState(null, '', '#' + windows.value);
+      if (front() === terminal) focusTerminal();
+    }
+    windows.onchange = () => { location.hash = windows.value; };
+    for (const pane of panes) {
+      layoutObserver.observe(pane);
+      const activate = () => {
+        if (pane === front() || !stack.includes(pane)) return;
+        raise(pane);
+        history.replaceState(null, '', '#' + pane.id);
+      };
+      pane.addEventListener('pointerdown', activate, true);
+      pane.addEventListener('focusin', activate);
+      for (const close of pane.querySelectorAll('.window-bar a')) {
+        close.onclick = event => {
+          event.preventDefault();
+          closePane(pane);
+        };
+      }
+    }
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (!panes.some(pane => '#' + pane.id === link.hash)) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) location.hash = link.hash;
+      navigate(link.dataset.project);
+    });
+    function navigate(projectId) {
+      const id = location.hash.slice(1) || 'profil';
+      const pane = panes.find(item => item.id === id);
+      if (!pane) {
+        stack.length = 0;
+        syncWindows();
+        return;
+      }
+      raise(pane);
+      if (pane === terminal) focusTerminal();
+      if (pane === $('#jeux')) play.focus({preventScroll: true});
+      if (pane === $('#cv')) loadCV();
+      if (location.hash === '#projets' && projectId) {
+        const card = document.getElementById(projectId);
+        if (card) {
+          card.focus({preventScroll: true});
+          card.scrollIntoView({block: 'start'});
+        }
+      }
+    }
+    window.addEventListener('hashchange', () => navigate());
+    document.querySelectorAll('.shortcut, .window-bar').forEach(handle => {
+      const element = handle.closest('section') || handle;
+      handle.draggable = false;
+      let drag = null;
+      let moved = false;
+      handle.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0 || event.target.closest('.window-bar :is(a,button)') || element.classList.contains('maximized')) return;
+        moved = false;
+        const pane = element !== handle;
+        drag = {
+          id: event.pointerId, x: event.clientX, y: event.clientY,
+          left: element.offsetLeft - (pane ? element.offsetWidth / 2 : 0),
+          top: element.offsetTop - (pane ? element.offsetHeight / 2 : 0)
+        };
+        handle.setPointerCapture(event.pointerId);
+      });
+      handle.addEventListener('pointermove', event => {
+        if (drag?.id !== event.pointerId) return;
+        const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+        if (!moved && Math.hypot(dx, dy) < 6) return;
+        if (!moved && element !== handle) {
+          for (const effect of element.getAnimations()) {
+            if (effect.animationName === 'window-open') effect.finish();
+          }
+        }
+        moved = true;
+        element.classList.add('dragging');
+        const max = room(element);
+        const x = clamp(drag.left + dx, max.x);
+        const y = clamp(drag.top + dy, max.y);
+        place(element, x, y);
+        positions.set(element, { x: x / (max.x || 1), y: y / (max.y || 1) });
+      });
+      handle.addEventListener('lostpointercapture', event => {
+        if (drag?.id !== event.pointerId) return;
+        element.classList.remove('dragging');
+        drag = null;
+      });
+      handle.addEventListener('click', event => {
+        if (moved && event.detail && !event.target.closest('.window-bar :is(a,button)')) event.preventDefault();
+        moved = false;
+      });
+    });
+
+    // Le terminal ne manipule que les informations publiques de cette page.
+    const pdf = location.protocol === 'file:' ? './French_rayan_cv-1.pdf' : '/portfolio/cv.pdf';
+    for (const link of document.querySelectorAll('.pdf-links a')) link.href = pdf;
+    function loadCV() {
+      const frame = $('#cv iframe');
+      if (location.hash === '#cv' && !frame.hasAttribute('src')) frame.src = pdf;
+    }
+    const input = $('#command');
+    const output = $('#output');
+    const terminal = $('#terminal');
+    const commands = ['help', 'ls', 'pwd', 'whoami', 'open', 'clear', 'history', 'echo', 'date', 'snake', 'miaou', 'exit'];
+    const entries = [];
+    let cursor = 0, draft = '';
+    const entry = $('.entry');
+    const measure = document.createElement('canvas').getContext('2d');
+    function updateCursor() {
+      const style = getComputedStyle(input);
+      measure.font = `${style.fontSize} ${style.fontFamily}`;
+      const x = measure.measureText(input.value).width;
+      const atEnd = input.selectionStart === input.value.length && x + measure.measureText('M').width < input.clientWidth;
+      entry.classList.toggle('block-caret', atEnd);
+      entry.style.setProperty('--cursor', `${x}px`);
+    }
+    for (const event of ['input', 'focus', 'keyup', 'click', 'select']) input.addEventListener(event, updateCursor);
+    document.addEventListener('selectionchange', () => {
+      if (document.activeElement === input) updateCursor();
+    });
+    new ResizeObserver(updateCursor).observe(input);
+    $('#maximize').onclick = () => {
+      const expanded = terminal.classList.toggle('maximized');
+      const action = expanded ? 'Restaurer' : 'Agrandir';
+      $('#maximize').title = action;
+      $('#maximize').setAttribute('aria-label', `${action} le terminal`);
+      restorePositions();
+      focusTerminal();
+    };
+    $('.console').onclick = event => {
+      if (!event.target.closest('button, input') && !window.getSelection().toString()) focusTerminal();
+    };
+    function clearScreen() {
+      $('#welcome').hidden = true;
+      output.replaceChildren();
+    }
+    function printLine(text, prompt = false) {
+      const line = document.createElement('div');
+      if (prompt) {
+        const prefix = $('#prompt-prefix').cloneNode(true);
+        prefix.removeAttribute('id');
+        line.append(prefix, ' ');
+      }
+      line.append(text);
+      output.append(line);
+      while (output.childElementCount > 100) output.firstElementChild.remove();
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+    function focusTerminal() {
+      if (location.hash === '#terminal') {
+        input.focus({ preventScroll: true });
+        terminal.scrollTop = terminal.scrollHeight;
+      }
+    }
+    function complete() {
+      const value = input.value.trimStart();
+      const file = /^open\s+/i.test(value);
+      const prefix = file ? value.replace(/^open\s+/i, '') : value;
+      const choices = (file ? ['cv.pdf'] : commands).filter(s => s.startsWith(prefix.toLowerCase()));
+      if (choices.length === 1) {
+        input.value = (file ? 'open ' : '') + choices[0] + (choices[0] === 'open' ? ' ' : '');
+        input.setSelectionRange(input.value.length, input.value.length);
+      } else {
+        printLine(choices.join('  ') || 'Aucune suggestion.');
+      }
+      input.focus();
+      updateCursor();
+    }
+    $('#complete').onclick = complete;
+    input.addEventListener('keydown', event => {
+      if (event.isComposing || event.shiftKey || event.altKey || event.metaKey) return;
+      if (event.ctrlKey) {
+        if (event.key === 'l') {
+          event.preventDefault();
+          clearScreen();
+        } else if (event.key === 'c' && input.selectionStart === input.selectionEnd && !window.getSelection().toString()) {
+          event.preventDefault();
+          printLine(input.value + '^C', true);
+          input.value = '';
+          cursor = entries.length;
+          updateCursor();
+        }
+        return;
+      }
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        complete();
+      } else if (['ArrowUp', 'ArrowDown'].includes(event.key)) {
+        event.preventDefault();
+        if (cursor === entries.length) draft = input.value;
+        cursor = clamp(cursor + (event.key === 'ArrowUp' ? -1 : 1), entries.length);
+        input.value = entries[cursor] ?? draft;
+      } else if (event.key === 'Escape') {
+        input.value = '';
+        terminal.querySelector('a').focus();
+      }
+    });
+    $('#shell').onsubmit = event => {
+      event.preventDefault();
+      const line = input.value.trim();
+      input.value = '';
+      input.focus();
+      updateCursor();
+      printLine(line, true);
+      if (!line) return;
+      entries.push(line);
+      if (entries.length > 50) entries.shift();
+      cursor = entries.length;
+      draft = '';
+      const [command, ...args] = line.toLowerCase().split(/\s+/);
+      switch (command) {
+        case 'help':
+          printLine('snake : jouer · miaou : appeler le chat');
+          printLine('ls : fichiers · open [cv.pdf] : lire le CV\npwd : dossier · whoami : utilisateur\necho : afficher du texte · date : heure locale\nclear : effacer · history : historique · exit : fermer\n↑ ↓ : historique · Maj+Tab : quitter la saisie');
+          break;
+        case 'pwd': printLine('/home/rayan'); break;
+        case 'whoami': printLine('rayan'); break;
+        case 'ls': printLine('cv.pdf'); break;
+        case 'snake': location.hash = 'jeux'; break;
+        case 'miaou':
+          if (cat.hidden) pet.click();
+          cat.click();
+          printLine('=^•ᴥ•^=  ' + cat.dataset.reaction);
+          break;
+        case 'echo': printLine(line.slice(command.length).trimStart()); break;
+        case 'date': printLine(new Date().toLocaleString('fr-FR')); break;
+        case 'clear': clearScreen(); break;
+        case 'history': printLine(entries.map((entry, i) => `${i+1}  ${entry}`).join('\n')); break;
+        case 'exit': closePane(terminal); break;
+        case 'open':
+          if (!args.length || ['cv', 'cv.pdf', './cv.pdf'].includes(args.join(' '))) {
+            location.hash = 'cv';
+            $('#cv').scrollTop = 0;
+          } else printLine('Fichier introuvable. Essaie open cv.pdf');
+          break;
+        default: printLine('Commande inconnue. Tape help pour voir les commandes.');
+      }
+    };
+
+    // Miaulement synthétisé localement au clic, sans lecture automatique.
+    let audio, meowTimer, hue = 70;
+    function meow() {
+      if (!window.AudioContext) return;
+      audio ??= new AudioContext();
+      if (audio.state === 'suspended') audio.resume();
+      const now = audio.currentTime;
+      const voice = audio.createOscillator();
+      const vowel = audio.createBiquadFilter();
+      const volume = audio.createGain();
+      voice.type = 'sawtooth';
+      const pitch = .9 + Math.random() * .22;
+      voice.frequency.setValueAtTime(340 * pitch, now);
+      voice.frequency.exponentialRampToValueAtTime(760 * pitch, now + .15);
+      voice.frequency.exponentialRampToValueAtTime(570 * pitch, now + .39);
+      voice.frequency.exponentialRampToValueAtTime(280 * pitch, now + .69);
+      vowel.type = 'lowpass';
+      vowel.Q.value = 4;
+      vowel.frequency.setValueAtTime(650, now);
+      vowel.frequency.exponentialRampToValueAtTime(1900, now + .19);
+      vowel.frequency.exponentialRampToValueAtTime(460, now + .65);
+      volume.gain.setValueAtTime(0, now);
+      volume.gain.linearRampToValueAtTime(.085, now + .09);
+      volume.gain.linearRampToValueAtTime(.06, now + .36);
+      volume.gain.exponentialRampToValueAtTime(.0001, now + .7);
+      voice.connect(vowel).connect(volume).connect(audio.destination);
+      voice.start(now);
+      voice.stop(now + .72);
+    }
+    cat.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') trip?.pause();
+    });
+    cat.addEventListener('pointerdown', () => trip?.pause());
+    cat.addEventListener('pointercancel', walk);
+    cat.addEventListener('pointerleave', () => {
+      if (!cat.classList.contains('meowing') && trip?.playState === 'paused') trip.play();
+    });
+    let pats = 0;
+    cat.onclick = () => {
+      clearTimeout(meowTimer);
+      clearTimeout(pause);
+      trip?.pause();
+      cat.classList.remove('walking');
+      pats++;
+      cat.dataset.reaction = pats % 5 === 0 ? '♥ ♥ ♥' : ['Miaou !', 'Mrrp ?', 'Prrr…', 'Miaou !'][pats % 5 - 1];
+      cat.classList.add('meowing');
+      hue = (hue + 60 + Math.random() * 240) % 360;
+      document.body.style.setProperty('--hue', hue);
+      document.body.classList.add('tinted');
+      drawBoard();
+      $('meta[name="theme-color"]').content = getComputedStyle(document.body).backgroundColor;
+      meowTimer = setTimeout(() => {
+        cat.classList.remove('meowing');
+        walk();
+      }, 1050);
+      meow();
+    };
+
+    // Le chat marche entre des points du bureau et fait des pauses.
+    let trip, pause;
+    function walk() {
+      clearTimeout(pause);
+      const current = cat.getBoundingClientRect();
+      const bounds = desktop.getBoundingClientRect();
+      const max = room(cat);
+      const x = clamp(current.left - bounds.left, max.x);
+      const y = reduced.matches && !motion.checked ? max.y : clamp(current.top - bounds.top, max.y);
+      if (trip) trip.cancel();
+      cat.classList.remove('walking');
+      cat.style.transform = `translate(${x}px, ${y}px)`;
+      if (cat.hidden || document.hidden || (reduced.matches && !motion.checked)) return;
+      const pane = [...document.querySelectorAll('main section')].find(el => el.offsetWidth);
+      const destX = Math.random() * max.x;
+      const destY = pane || Math.random() < .55 ? max.y : Math.random() * max.y;
+      cat.style.zIndex = destY === max.y && y === max.y ? '5' : '1';
+      const duration = Math.max(1000, Math.hypot(destX - x, destY - y) * 11);
+      cat.classList.toggle('left', destX < x);
+      cat.classList.add('walking');
+      trip = cat.animate([
+        { transform: cat.style.transform },
+        { transform: `translate(${destX}px, ${destY}px)` }
+      ], { duration, fill: 'forwards' });
+      trip.onfinish = () => {
+        cat.classList.remove('walking');
+        pause = setTimeout(walk, 800 + Math.random() * 2600);
+      };
+    }
+    function showCat(visible) {
+      pet.setAttribute('aria-pressed', String(visible));
+      pet.title = visible ? 'Masquer le chat' : 'Afficher le chat';
+      cat.hidden = !visible;
+      cat.style.transform = `translate(6vw, ${room(cat).y}px)`;
+      walk();
+    }
+    pet.onclick = () => {
+      showCat(cat.hidden);
+      preference('cat', cat.hidden ? 'off' : 'on');
+    };
+    motion.checked = preference('motion') === 'on';
+    motion.onchange = () => {
+      preference('motion', motion.checked ? 'on' : 'off');
+      walk();
+    };
+    reduced.addEventListener('change', walk);
+    document.addEventListener('visibilitychange', walk);
+    window.addEventListener('resize', walk);
+    showCat(preference('cat') !== 'off');
+
+    // Snake : une seule minuterie, suspendue dès que la fenêtre perd le focus.
+    const board = $('#board');
+    const ctx = board.getContext('2d');
+    const play = $('#play');
+    const directions = [[1,0], [0,1], [-1,0], [0,-1]];
+    let snake, apples, heading, turns, timer, state;
+    let best = Number(preference('snakeBest')) || 0;
+    function drawBoard() {
+      const dark = document.body.classList.contains('dark');
+      const color = (lightness, saturation, offset = 0) =>
+        `hsl(${hue + offset} ${saturation}% ${lightness}%)`;
+      const ink = color(dark ? 91 : 15, 58);
+      board.style.borderColor = color(dark ? 56 : 21, 38);
+      ctx.fillStyle = color(dark ? 15 : 83, 45);
+      ctx.fillRect(0, 0, 320, 320);
+      ctx.fillStyle = color(dark ? 28 : 72, 39);
+      for (let x = 0; x < 320; x += 20) {
+        for (let y = 0; y < 320; y += 20) ctx.fillRect(x+9, y+9, 2, 2);
+      }
+      for (const apple of apples) {
+        const [x,y] = apple.map(v => v*20);
+        ctx.fillStyle = ink;
+        ctx.fillRect(x+9,y,3,7);
+        ctx.fillRect(x+12,y+1,5,3);
+        ctx.fillStyle = color(dark ? 70 : 36, 82, -65);
+        ctx.fillRect(x+2,y+7,16,9);
+        ctx.fillRect(x+5,y+5,10,14);
+        ctx.fillStyle = '#fff6b8';
+        ctx.fillRect(x+5,y+8,3,3);
+      }
+      snake.forEach(([x,y], i) => {
+        ctx.fillStyle = i ? color(dark ? 69 : 29, 59) : ink;
+        ctx.fillRect(x*20+1,y*20+1,18,18);
+        if (i) return;
+        const [dx,dy] = directions[heading];
+        ctx.fillStyle = color(dark ? 10 : 96, 55);
+        for (const side of [-4,4]) {
+          ctx.fillRect(x*20+8+dx*4+dy*side,y*20+8+dy*4+dx*side,4,4);
+        }
+      });
+      $('#score').textContent = snake.length - 4;
+      $('#best').textContent = best;
+    }
+    function resetGame() {
+      snake = [[6,8],[5,8],[4,8],[3,8]];
+      apples = [[11,8], [4,3], [8,12]];
+      heading = 0;
+      turns = [];
+      state = 'ready';
+      drawBoard();
+    }
+    function stopGame(ended = false) {
+      clearTimeout(timer);
+      state = ended ? 'over' : 'paused';
+      play.textContent = ended ? 'Rejouer' : 'Reprendre';
+      $('#game-status').textContent = ended
+        ? `${apples.length ? 'Partie terminée' : 'Grille complète !'} · Score : ${snake.length - 4}`
+        : 'En pause. Appuie sur Espace ou sur Reprendre.';
+    }
+    function step() {
+      heading = turns.shift() ?? heading;
+      const [dx,dy] = directions[heading];
+      const x = snake[0][0] + dx, y = snake[0][1] + dy;
+      const appleIndex = apples.findIndex(([a,b]) => a === x && b === y);
+      const ate = appleIndex !== -1;
+      // La dernière case se libère au cours du déplacement, sauf si le serpent grandit.
+      if (x < 0 || y < 0 || x >= 16 || y >= 16 ||
+          snake.some(([a,b], i) => a === x && b === y && (ate || i < snake.length-1))) {
+        stopGame(true);
+        return;
+      }
+      snake.unshift([x,y]);
+      if (!ate) snake.pop();
+      else {
+        apples.splice(appleIndex, 1);
+        const occupied = new Set([...snake, ...apples].map(([a,b]) => a + b*16));
+        const free = [];
+        for (let i=0; i<256; i++) if (!occupied.has(i)) free.push([i%16, Math.floor(i/16)]);
+        if (free.length) apples.push(free[Math.floor(Math.random()*free.length)]);
+        if (snake.length - 4 > best) {
+          best = snake.length - 4;
+          preference('snakeBest', best);
+        }
+      }
+      drawBoard();
+      if (!apples.length) stopGame(true);
+      else timer = setTimeout(step, Math.max(90, 225 - (snake.length-4)*6));
+    }
+    function toggleGame() {
+      if (state === 'playing') return stopGame();
+      if (state === 'over') resetGame();
+      state = 'playing';
+      play.textContent = 'Pause';
+      $('#game-status').textContent = 'Évite les murs et ta queue. Espace pour mettre en pause.';
+      timer = setTimeout(step, 260);
+    }
+    function turn(dir) {
+      if (state === 'over') return;
+      if (state !== 'playing') toggleGame();
+      const last = turns.at(-1) ?? heading;
+      if (turns.length < 2 && dir % 2 !== last % 2) turns.push(dir);
+    }
+    play.onclick = toggleGame;
+    for (const button of document.querySelectorAll('[data-dir]')) {
+      button.onclick = () => turn(Number(button.dataset.dir));
+    }
+    let swipe;
+    board.onpointerdown = event => {
+      board.setPointerCapture(event.pointerId);
+      swipe = [event.clientX, event.clientY];
+    };
+    board.onpointermove = event => {
+      if (!swipe || !board.hasPointerCapture(event.pointerId)) return;
+      const dx = event.clientX - swipe[0], dy = event.clientY - swipe[1];
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 14) return;
+      turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 0 : 2) : (dy > 0 ? 1 : 3));
+      swipe = [event.clientX, event.clientY];
+    };
+    window.addEventListener('keydown', event => {
+      if (location.hash !== '#jeux' || event.ctrlKey || event.metaKey || event.altKey) return;
+      const dir = ['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].indexOf(event.key);
+      if (dir < 0 && event.key !== ' ') return;
+      if (event.key === ' ' && event.target.closest('button:not(#play),input')) return;
+      event.preventDefault();
+      if (event.repeat) return;
+      if (dir < 0) toggleGame();
+      else turn(dir);
+    });
+    function pauseGame() {
+      if (state === 'playing') stopGame();
+    }
+    window.addEventListener('blur', pauseGame);
+    document.addEventListener('visibilitychange', pauseGame);
+    resetGame();
+    document.body.classList.add('managed');
+    navigate();
+  </script>
+</body>
+</html>
