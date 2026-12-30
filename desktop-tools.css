@@ -1,0 +1,16 @@
+#launcher { width: min(32rem, 92vw); margin: auto; padding: 1.1rem; border: 2px solid var(--ink); border-radius: .8rem; color: var(--text); background: var(--background); box-shadow: 0 1rem 3rem #0004; }
+#launcher::backdrop { background: #17192280; }
+#launcher form { display: flex; align-items: center; justify-content: space-between; font-weight: bold; }
+#launcher button, #launch-query { font: inherit; color: inherit; }
+#launcher button { background: var(--surface); border: 1px solid var(--line); padding: .5rem .75rem; border-radius: .4rem; cursor: pointer; }
+#launch-query { width: 100%; margin: .7rem 0; padding: .65rem; background: var(--surface); border: 1px solid var(--accent); }
+#launch-results { display: grid; gap: .3rem; max-height: 45dvh; overflow-y: auto; }
+#launch-results button { text-align: start; }
+#launcher button:is(:hover,:focus-visible) { border-color: var(--accent); color: var(--accent); }
+#locale { font: bold .85rem var(--mono); }
+@media (max-width: 48rem) {
+  .desktop-tools { width: 49vw; justify-content: flex-end; gap: .4vw; right: 1vw; }
+  .desktop-tools .tool { width: min(7.7vw, 2.55rem); flex: none; }
+}
+.paw-trail { position: fixed; pointer-events: none; z-index: 20; color: var(--accent); font-size: 1.05rem; opacity: .8; }
+@media (prefers-reduced-motion: no-preference) { .paw-trail { animation: paw-fade 2.8s both; } @keyframes paw-fade { 0% { opacity: 0; } 16%,65% { opacity: .85; } 100% { opacity: 0; } } }

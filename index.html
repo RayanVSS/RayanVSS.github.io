@@ -1,3 +1,5 @@
+<!-- python3 -m http.server 8000 --bind 127.0.0.1 -->
+<!-- ?lang=en -->
 <!doctype html>
 <html lang="fr">
 <head>
@@ -26,8 +28,8 @@
       overflow-wrap: anywhere;
       line-height: .96;
     }
-    h1 span { display: block; color: var(--accent); }
-    .intro { max-width: 54ch; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.2rem); }
+    h1 span { color: var(--accent); }
+    .intro { color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.2rem); }
     .intro strong { color: var(--text); font-weight: 650; }
     .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.65rem; }
     .button {
@@ -262,6 +264,9 @@
     #jeux { --from-x: 35vw; --from-y: 22vh; width: min(94%, 28rem); }
     main section.open:not(.front) .window-bar { filter: saturate(.5) brightness(.88); }
     main section.open:not(.front) iframe { pointer-events: none; }
+    main section.open { display: flex; flex-direction: column; overflow: clip; }
+    main section.open > .window-bar { position: relative; flex: none; }
+    .window-content { min-height: 0; overflow: auto; overscroll-behavior: contain; flex: 1 1 auto; }
     main section.open:not(.front) { box-shadow: 0 4px 12px #24211322; }
     .arcade { padding: .8rem 1rem 1rem; text-align: center; font: bold .9rem/1.4 var(--mono); }
     .scoreboard, .game-controls { display: flex; align-items: center; justify-content: space-between; gap: .4rem; }
@@ -348,53 +353,29 @@
     :is(h1, h1 span, h2, .card h3) { color: var(--orange); }
     body h1 { font-size: clamp(2.2rem, 4.2vw, 4.4rem); letter-spacing: -.045em; }
     body h2 { font-size: clamp(1.85rem, 3vw, 3rem); }
-    .profile-content {
-      display: grid;
-      grid-template-columns: 30% minmax(0, 1fr);
-      align-items: center;
-      gap: 6%;
-    }
-    .profile-emblem { width: 100%; }
-    .intro { font-size: 1rem; }
     .button { border-radius: 2rem; }
     .contact .email { display: block; overflow-wrap: anywhere; margin-top: .5rem; }
     .skill-browser {
-      display: grid;
-      grid-template-columns: minmax(11rem, 30%) minmax(0, 1fr);
       border-block: 1px solid var(--line);
     }
-    .skill-menu {
-      display: flex;
-      flex-direction: column;
-      gap: .38rem;
-      padding: 1rem .7rem;
-      background: color-mix(in srgb, var(--olive) 10%, var(--background));
-      border-right: 1px solid var(--line);
+    .skill-pane { padding-inline: clamp(1rem, 3vw, 2rem); }
+    .skill-pane + .skill-pane { border-top: 1px solid var(--line); }
+    .skill-pane summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .85rem; padding-block: .8rem; cursor: pointer; font-weight: 700; list-style: none; }
+    .skill-pane summary::-webkit-details-marker { display: none; }
+    .skill-pane summary svg { width: 2.6rem; height: 2.6rem; padding: .5rem; border-radius: .55rem; background: color-mix(in srgb, var(--accent) 10%, var(--background)); color: var(--accent); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .skill-pane summary::after { content: ''; width: .5rem; height: .5rem; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    .skill-pane[open] summary::after { transform: rotate(225deg); }
+    @media (prefers-reduced-motion: no-preference) {
+      .skill-pane summary::after { transition: transform .2s ease-out; }
+      .skill-pane[open] > :not(summary) { animation: skill-reveal .24s ease-out; }
+      @keyframes skill-reveal {
+        from { opacity: 0; transform: translateY(-.35rem); }
+        to { opacity: 1; transform: translateY(0); }
+      }
     }
-    .skill-menu button {
-      display: flex;
-      align-items: center;
-      gap: .55rem;
-      padding: .6rem .5rem;
-      border: 1px solid transparent;
-      border-radius: .45rem;
-      background: transparent;
-      color: var(--text);
-      font: 600 .93rem/1.2 Arial, sans-serif;
-      text-align: left;
-      cursor: pointer;
-    }
-    .skill-menu button:hover { border-color: var(--line); background: var(--surface); }
-    .skill-menu button[aria-selected="true"] {
-      background: var(--olive);
-      border-color: var(--ink);
-      color: white;
-      box-shadow: 0 2px var(--ink);
-    }
-    .skill-menu button { scroll-margin-top: 4rem; }
-    .skill-menu button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .skill-menu svg { width: 1.8rem; height: 1.8rem; flex: none; }
-    .skill-pane { padding: clamp(1.15rem, 2.4vw, 2rem); scroll-margin-top: 3.5rem; }
+    .skill-pane small { display: block; margin-top: .2rem; font: .8rem var(--mono); color: var(--muted); }
+    .skill-pane[open] { background: var(--surface); padding-bottom: 1.25rem; }
+    .skill-pane summary:hover, .skill-pane[open] summary { color: var(--accent); }
     .skill-pane h3 { font-size: clamp(1.35rem, 2.25vw, 2rem); color: var(--orange); letter-spacing: -.04em; }
     .skill-pane p { margin-top: .7rem; color: var(--muted); line-height: 1.5; }
     .skill-pane .tags { margin-block: 1.1rem; }
@@ -425,23 +406,14 @@
     .skills-footer a { color: var(--accent); font-weight: bold; }
     .project:focus { outline: 3px solid var(--accent); outline-offset: 3px; }
     .project { scroll-margin-block: 4.5rem 1.25rem; }
-    @media (max-width: 62rem) {
-      .skill-browser { display: block; }
-      .skill-menu {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        border: 0;
-        border-bottom: 1px solid var(--line);
-        padding: .6rem;
-      }
-      .skill-menu button { gap: .35rem; font-size: .82rem; padding: .45rem .3rem; }
-      .skill-menu svg { width: 1.35rem; height: 1.35rem; }
-    }
-    @media (max-width: 22rem) {
-      .skill-menu button { flex-direction: column; font-size: .76rem; }
-    }
     @media (max-width: 48rem) {
       body { --tile: min(16vw, 10svh); --dock: clamp(4rem, 15svh, 7rem); }
+      main section { font-size: .9375rem; line-height: 1.55; }
+      body h1 { font-size: clamp(1.7rem, 6vw, 2rem); }
+      body h2, .skills-heading h2 { font-size: 1.45rem; }
+      main h3, .skill-pane h3 { font-size: 1.15rem; }
+      .card h3 { font-size: 1.05rem; }
+      .profile-content .intro { font-size: 1em; }
       .wordmark { width: 86%; transform: none; }
       .shortcut { width: 35%; }
       .shortcut[href="#profil"], .shortcut[href="#contact"], .shortcut[href="#jeux"] { top: max(15%, 2.8rem); width: 30%; }
@@ -464,8 +436,7 @@
         max-height: calc(100dvh - var(--dock) - 3.25rem);
       }
       #board { width: min(100%, max(10rem, calc(100dvh - var(--dock) - 21rem))); }
-      :is(.grid, .path, .profile-content) { grid-template-columns: 1fr; gap: 1rem; }
-      .profile-emblem { width: 6rem; }
+      :is(.grid, .path) { grid-template-columns: 1fr; gap: 1rem; }
       .dock-link::after { display: none; }
     }
     @media (max-height: 31rem) and (min-width: 35rem) {
@@ -474,9 +445,6 @@
       #competences { width: min(94%, 46rem); }
       .skills-heading { padding: .3rem .9rem; }
       .skills-heading h2 { font-size: 1.3rem; }
-      .skill-browser { display: grid; grid-template-columns: 10rem minmax(0, 1fr); }
-      .skill-menu { display: flex; padding: .4rem; gap: .15rem; }
-      .skill-menu button { padding: .24rem; }
       .skill-pane { padding: .75rem; }
       .skill-pane h3 { font-size: 1.15rem; }
       .shortcut[href="#competences"], .shortcut[href="#jeux"] { top: 63%; }
@@ -611,6 +579,7 @@
     #terminal, #cv { --from-x: 17vw; --from-y: 40vh; }
     #terminal {
       --shell-bg: #300a24;
+      height: calc(min(45dvh, 26rem) + 3rem);
       --user-color: #8ae234;
       --path-color: #8fc5ff;
       background: var(--shell-bg);
@@ -663,7 +632,21 @@
     }
     .console strong, .shell-user { color: var(--user-color); font-weight: bold; }
     .shell-path { color: var(--path-color); font-weight: bold; }
+    .shell-directory { color: var(--path-color); font-weight: bold; }
+    .shell-executable { color: var(--user-color); font-weight: bold; }
     #output { white-space: pre-wrap; }
+    .path-logo, #output img { display: block; object-fit: contain; }
+    @supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+      .themed-logo {
+        object-position: -9999px -9999px;
+        background-color: var(--user-color, var(--orange));
+        -webkit-mask: var(--logo-image) center / contain no-repeat;
+        mask: var(--logo-image) center / contain no-repeat;
+      }
+    }
+    .path-logo { width: 3rem; height: 3rem; margin-bottom: .35rem; }
+    .school-logo { width: min(14rem, 100%); height: 5rem; }
+    #output img { max-width: 100%; width: 18rem; height: 9rem; }
     .prompt { display: flex; gap: 1ch; align-items: baseline; flex-wrap: wrap; }
     .entry { position: relative; flex: 1; min-width: 6ch; }
     .prompt input {
@@ -734,6 +717,7 @@
       body:not(:has(#enable-motion:checked)) :is(.shortcut, .dock-link):active svg { transform: none; }
     }
   </style>
+  <link rel="stylesheet" href="./desktop-tools.css?v=2">
 </head>
 <body id="accueil">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -790,10 +774,10 @@
       </a>
     </nav>
     <nav class="dock" aria-label="Liens et outils">
-      <a class="dock-link" href="https://www.linkedin.com/in/rayan-belhassen-459580289/" aria-label="LinkedIn">
+      <a class="dock-link" href="https://www.linkedin.com/in/rayan-belhassen-459580289/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
         <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#tile" color="#499ac1"/><g fill="#fffbee" stroke="#23252a" stroke-width="1.5"><circle cx="30" cy="31" r="5.5"/><path d="M25 42H35V72H25ZM43 42H53V46Q57 40 64 41Q76 41 76 55V72H66V55Q66 49 60 49Q53 49 53 57V72H43Z"/></g></svg>
       </a>
-      <a class="dock-link" href="https://github.com/RayanVSS" aria-label="GitHub">
+      <a class="dock-link" href="https://github.com/RayanVSS" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#tile" color="#363b42"/><path fill="#f3efd9" stroke="#23252a" stroke-width="1.5" d="M26 38Q24 31 27 22L40 28Q50 26 60 28L73 22Q76 31 74 38Q81 45 78 55Q76 67 59 69Q63 72 62 81H39V76Q29 79 24 72Q20 65 16 65Q23 61 29 69Q32 73 40 70L42 68Q22 66 21 51Q20 44 26 38Z"/></svg>
       </a>
       <a class="dock-link" href="#cv" aria-label="Mon CV (PDF)">
@@ -813,6 +797,8 @@
       </a>
     </nav>
     <div class="desktop-tools">
+      <button class="tool" id="search-tool" title="Rechercher (Ctrl+K)" aria-label="Rechercher (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></button>
+      <button class="tool" id="locale" title="Changer de langue" aria-label="Changer de langue">FR</button>
       <label class="tool switcher" title="Changer de fenêtre">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="13" height="13" rx="2"/><path d="M16 8h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-3M3 7h13"/></svg>
         <select id="windows" aria-label="Changer de fenêtre">
@@ -827,12 +813,6 @@
       <button class="tool" id="theme" type="button" aria-label="Thème sombre" aria-pressed="false" title="Thème sombre">
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-      </button>
-      <button class="tool" id="reset" type="button" aria-label="Ranger le bureau" title="Ranger le bureau">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg>
-      </button>
-      <button class="tool" id="pet" type="button" aria-label="Afficher le chat" aria-pressed="true" title="Masquer le chat">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10 3 3l6 3q3-1 6 0l6-3-1 7c5 14-21 14-16 0Z"/><path d="M8 11v1m8-1v1m-5 2h2l-1 1Z"/></svg>
       </button>
     </div>
     <button class="cat" type="button" aria-label="Faire miauler le chat et changer les couleurs du bureau" title="Miaou !">
@@ -862,7 +842,7 @@
       <div class="arcade">
         <div class="scoreboard"><h2>SNAKE</h2><span>Score <b id="score">0</b></span><span>Record <b id="best">0</b></span></div>
         <canvas id="board" width="320" height="320" aria-label="Serpent et trois pommes sur une grille de 16 cases de côté"></canvas>
-        <p id="game-status" role="status">Attrape les pommes avec les flèches ou en glissant sur la grille.</p>
+        <p id="game-status" role="status"></p>
         <div class="game-controls">
           <div class="arrows">
             <button data-dir="3" aria-label="Haut"></button>
@@ -904,35 +884,27 @@
     <section id="cv" aria-label="CV de Rayan Belhassen">
       <div class="window-bar">~/cv.pdf<a href="#accueil" aria-label="Fermer le CV">×</a></div>
       <div class="pdf-links">
-        <a href="./French_rayan_cv-1.pdf" target="_blank" rel="noopener">Ouvrir dans un onglet ↗</a>
-        <a href="./French_rayan_cv-1.pdf" download="Rayan-Belhassen-CV.pdf">Télécharger le PDF ↓</a>
+        <label>Langue du CV <select id="cv-language">
+          <option value="./file/CV_Rayan.pdf">Français</option>
+          <option value="./file/Resume-rayan.pdf">Anglais</option>
+        </select></label>
+        <a id="cv-open" href="./file/CV_Rayan.pdf" target="_blank" rel="noopener">Ouvrir dans un onglet ↗</a>
+        <a id="cv-download" href="./file/CV_Rayan.pdf" download>Télécharger le PDF ↓</a>
       </div>
       <iframe title="CV de Rayan Belhassen au format PDF"></iframe>
     </section>
     <section id="profil" aria-labelledby="titre">
       <div class="window-bar">C:\RAYAN\profil<a href="#accueil" aria-label="Fermer le profil">×</a></div>
       <div class="profile-content">
-        <svg class="profile-emblem" viewBox="0 0 160 160" aria-hidden="true">
-          <circle cx="80" cy="80" r="79" fill="#ded9bd"/>
-          <g stroke="#272723" stroke-width="3" stroke-linejoin="round">
-            <rect x="32" y="33" width="96" height="81" rx="8" fill="#f5ebd2"/>
-            <rect x="42" y="43" width="76" height="51" rx="7" fill="#414b3c"/>
-            <path d="M43 114H117L135 130H25Z" fill="#b9b499"/>
-            <path d="M53 120H105M42 126H117M93 104H115"/>
-            <path d="M54 57 67 68 54 79M75 79H96" fill="none" stroke="#c1f597" stroke-width="5"/>
-            <circle cx="47" cy="104" r="3" fill="#e48948"/>
-          </g>
-        </svg>
-      <div>
         <p class="eyebrow">Université Paris Cité · Informatique</p>
         <h1 id="titre">Rayan <span>Belhassen</span></h1>
-        <p class="intro">En <strong>master Langages et Programmation</strong>, j’étudie la sémantique des langages et la programmation fonctionnelle. J’aime comprendre comment un programme s’exécute, du code source aux instructions du processeur.</p>
+        <p class="intro">Étudiant en <strong>Master Langages et Programmation</strong>, je m’intéresse particulièrement à la sémantique des langages, à la compilation et à la programmation fonctionnelle. Je maîtrise également la programmation impérative et orientée objet.</p>
         <div class="actions">
           <a class="button" href="#projets">Mes projets <span aria-hidden="true">→</span></a>
+          <a class="button button-outline" href="#cv">CV</a>
           <a class="button button-outline" href="#competences">Compétences</a>
-          <a class="button button-outline" href="https://github.com/RayanVSS">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="https://github.com/RayanVSS" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
-      </div>
       </div>
     </section>
 
@@ -940,7 +912,6 @@
       <div class="window-bar">C:\RAYAN\projets<a href="#accueil" aria-label="Fermer les projets">×</a></div>
       <div class="section-heading">
         <h2 id="titre-projets">Projets</h2>
-        <p>Quatre projets auxquels j’ai contribué, de la compilation à la simulation de foule.</p>
       </div>
       <div class="grid">
         <article class="card project" id="flap" tabindex="-1">
@@ -948,21 +919,21 @@
           <h3>The-Flap-Compiler</h3>
           <p>Un compilateur en OCaml qui traduit Hopix en assembleur x86-64 en passant par plusieurs langages intermédiaires. Le dépôt comprend la compilation du filtrage par motifs et une suite de tests pour les différentes étapes.</p>
           <ul class="tags" aria-label="Technologies"><li>OCaml</li><li>Hopix</li><li>x86-64</li></ul>
-          <a class="project-link" href="https://github.com/RayanVSS/The-Flap-Compiler" aria-label="The-Flap-Compiler sur GitHub">Voir sur GitHub <span aria-hidden="true">↗</span></a>
+          <a class="project-link" href="https://github.com/RayanVSS/The-Flap-Compiler" target="_blank" rel="noopener noreferrer" aria-label="The-Flap-Compiler sur GitHub">Voir sur GitHub <span aria-hidden="true">↗</span></a>
         </article>
         <article class="card project" id="fsh" tabindex="-1">
           <p class="eyebrow">Programmation système</p>
           <h3>FSH</h3>
           <p>Un shell Unix en C avec pipelines, redirections, historique et autocomplétion. Ses boucles peuvent parcourir récursivement des fichiers et traiter plusieurs entrées en parallèle.</p>
           <ul class="tags" aria-label="Technologies"><li>C</li><li>Linux</li><li>POSIX</li></ul>
-          <a class="project-link" href="https://github.com/RayanVSS/FSH" aria-label="FSH sur GitHub">Voir sur GitHub <span aria-hidden="true">↗</span></a>
+          <a class="project-link" href="https://github.com/RayanVSS/FSH" target="_blank" rel="noopener noreferrer" aria-label="FSH sur GitHub">Voir sur GitHub <span aria-hidden="true">↗</span></a>
         </article>
         <article class="card project" id="ono" tabindex="-1">
           <p class="eyebrow">Automate cellulaire</p>
           <h3>ono-JYFR</h3>
           <p>Le Jeu de la vie de Conway en WebAssembly, avec une interface OCaml et une version web. Le moteur peut générer une grille initiale qui respecte une contrainte, comme l’apparition d’un motif à la génération suivante.</p>
           <ul class="tags" aria-label="Technologies"><li>WebAssembly</li><li>OCaml</li></ul>
-          <a class="project-link" href="https://github.com/ZairKSM/ono-JYFR" aria-label="ono-JYFR sur GitHub">Voir sur GitHub <span aria-hidden="true">↗</span></a>
+          <a class="project-link" href="https://github.com/ZairKSM/ono-JYFR" target="_blank" rel="noopener noreferrer" aria-label="ono-JYFR sur GitHub">Voir sur GitHub <span aria-hidden="true">↗</span></a>
         </article>
         <article class="card project" id="crowdevac" tabindex="-1">
           <p class="eyebrow">Simulation</p>
@@ -981,70 +952,42 @@
         <a class="project-link" href="#cv">Mon CV (PDF) ↗</a>
       </div>
       <div class="skill-browser">
-        <div class="skill-menu" role="tablist" aria-label="Domaines de compétences">
-          <button role="tab" id="tab-compile" aria-controls="skill-compile" aria-selected="true">
-            <svg viewBox="0 0 32 32" aria-hidden="true" stroke="#262930" stroke-width="2" stroke-linejoin="round"><rect x="2" y="3" width="28" height="26" rx="5" fill="#ffc47d"/><path d="m10 11-5 5 5 5m12-10 5 5-5 5M18 8l-4 16" fill="none"/></svg>
-            Compilation
-          </button>
-          <button role="tab" id="tab-func" aria-controls="skill-func" aria-selected="false" tabindex="-1">
-            <svg viewBox="0 0 32 32" aria-hidden="true" stroke="#262930" stroke-width="2"><circle cx="16" cy="16" r="14" fill="#deb9ef"/><path d="M10 7q4 0 5 5l6 12m-5-10L9 24" fill="none" stroke-width="3" stroke-linecap="round"/></svg>
-            Fonctionnel
-          </button>
-          <button role="tab" id="tab-unix" aria-controls="skill-unix" aria-selected="false" tabindex="-1">
-            <svg viewBox="0 0 32 32" aria-hidden="true" stroke="#262930" stroke-width="2"><rect x="2" y="4" width="28" height="24" rx="4" fill="#9cd5b3"/><path d="M2 10h28M8 14l5 5-5 5m8-1h8" fill="none"/></svg>
-            Système
-          </button>
-          <button role="tab" id="tab-model" aria-controls="skill-model" aria-selected="false" tabindex="-1">
-            <svg viewBox="0 0 32 32" aria-hidden="true" stroke="#262930" stroke-width="2" stroke-linejoin="round"><path fill="#9bc9f3" d="M16 2 29 9v14l-13 7-13-7V9Z"/><path d="m3 9 13 7 13-7m-13 7v14" fill="none"/></svg>
-            Objet &amp; threads
-          </button>
-          <button role="tab" id="tab-web" aria-controls="skill-web" aria-selected="false" tabindex="-1">
-            <svg viewBox="0 0 32 32" aria-hidden="true" stroke="#262930" stroke-width="2"><circle cx="16" cy="16" r="14" fill="#f3a5ab"/><ellipse cx="16" cy="16" rx="6" ry="14" fill="none"/><path d="M3 11h26M3 21h26"/></svg>
-            Web &amp; données
-          </button>
-          <button role="tab" id="tab-tools" aria-controls="skill-tools" aria-selected="false" tabindex="-1">
-            <svg viewBox="0 0 32 32" aria-hidden="true" stroke="#262930" stroke-width="2" stroke-linejoin="round"><path fill="#f9da79" d="M3 10h26v17H3z"/><path fill="none" d="M10 10V5h12v5M3 17h26"/><rect x="13" y="14" width="6" height="7" fill="#fff3cf"/></svg>
-            Outils
-          </button>
-        </div>
-        <article class="skill-pane" role="tabpanel" id="skill-compile" aria-labelledby="tab-compile" tabindex="0">
+        <details class="skill-pane" name="domaines"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6m-4-15-3 18"/></svg><span>Compilation <small>OCaml · Menhir · x86-64</small></span></summary>
           <h3>Du code source à l’assembleur</h3>
           <p>Je pars de la grammaire d’un langage pour construire son arbre syntaxique, vérifier les types et traduire les expressions en instructions plus simples.</p>
           <ul class="tags"><li>OCaml</li><li>Menhir</li><li>Grammaires LL/LR</li><li>AST</li><li>x86-64</li></ul>
           <a class="skill-example" href="#projets" data-project="flap"><strong>The-Flap-Compiler →</strong>Comment traduire une expression Hopix en assembleur en passant par plusieurs langages intermédiaires ?</a>
-        </article>
-        <article class="skill-pane" role="tabpanel" id="skill-func" aria-labelledby="tab-func" tabindex="0" hidden>
+        </details>
+        <details class="skill-pane" name="domaines"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3c3-1 4 1 5 4l6 12q1 3 4 1M12 11 5 21"/></svg><span>Programmation fonctionnelle <small>OCaml · Récursivité</small></span></summary>
           <h3>Programmation fonctionnelle</h3>
           <p>En OCaml, je décris les différentes formes d’une donnée avec des types algébriques. Le filtrage par motifs permet ensuite de traiter chaque cas, par exemple pour parcourir un arbre d’expressions.</p>
           <ul class="tags"><li>OCaml</li><li>Récursivité</li><li>Fonctions d’ordre supérieur</li><li>Monades</li><li>Zippers</li></ul>
           <a class="skill-example" href="#projets" data-project="ono"><strong>ono-JYFR →</strong>Le Jeu de la vie associe une simulation WebAssembly à une interface graphique en OCaml.</a>
-        </article>
-        <article class="skill-pane" role="tabpanel" id="skill-unix" aria-labelledby="tab-unix" tabindex="0" hidden>
+        </details>
+        <details class="skill-pane" name="domaines"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/></svg><span>Systèmes et réseaux <small>C · Linux · POSIX</small></span></summary>
           <h3>Systèmes Unix et réseaux</h3>
           <p>Je travaille en C avec les processus, les signaux et les descripteurs de fichiers. Pour faire communiquer deux programmes, j’utilise des tubes sous Unix ou des sockets sur le réseau.</p>
           <ul class="tags"><li>C</li><li>Linux</li><li>POSIX</li><li>Bash</li><li>TCP / UDP</li><li>IPC</li></ul>
           <a class="skill-example" href="#projets" data-project="fsh"><strong>FSH →</strong>Dans ce shell, la sortie d’une commande peut alimenter la suivante ou être redirigée vers un fichier.</a>
-        </article>
-        <article class="skill-pane" role="tabpanel" id="skill-model" aria-labelledby="tab-model" tabindex="0" hidden>
+        </details>
+        <details class="skill-pane" name="domaines"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5m-9 5L3 7m9 5v10"/></svg><span>Objet et concurrence <small>C++ · Java · Threads</small></span></summary>
           <h3>Modélisation et concurrence</h3>
           <p>Je structure mes programmes en C++ et Java autour d’objets et d’interfaces. Quand plusieurs tâches partagent des données, je synchronise leurs accès.</p>
           <ul class="tags"><li>C++</li><li>Java 17</li><li>Polymorphisme</li><li>Généricité</li><li>Threads</li></ul>
           <a class="skill-example" href="#projets" data-project="crowdevac"><strong>CrowdEvac →</strong>Chaque agent cherche une issue dans un bâtiment où le danger évolue au fil de la simulation.</a>
-        </article>
-        <article class="skill-pane" role="tabpanel" id="skill-web" aria-labelledby="tab-web" tabindex="0" hidden>
+        </details>
+        <details class="skill-pane" name="domaines"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg><span>Web et données <small>JavaScript · Python · SQL</small></span></summary>
           <h3>Web et bases de données</h3>
           <p>Je développe des interfaces web et des API en JavaScript. Pour les données relationnelles, je conçois les tables et leurs contraintes, puis j’écris les requêtes SQL.</p>
           <ul class="tags"><li>HTML / CSS</li><li>JavaScript</li><li>Node.js</li><li>Express</li><li>Python</li><li>SQL</li></ul>
-          <a class="skill-example" href="#terminal"><strong>Essayer le terminal →</strong>Sur ce bureau, JavaScript gère l’historique, la complétion avec Tab et l’ouverture du CV.</a>
-        </article>
-        <article class="skill-pane" role="tabpanel" id="skill-tools" aria-labelledby="tab-tools" tabindex="0" hidden>
+        </details>
+        <details class="skill-pane" name="domaines"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V4h8v3M2 12q10 4 20 0m-10 1v3"/></svg><span>Outils de développement <small>Git · Docker · Dune · strace</small></span></summary>
           <h3>Compilation, tests et débogage</h3>
           <p>J’utilise Git pour suivre les modifications et travailler en équipe, Dune pour compiler et tester les projets OCaml, et strace pour observer les appels système sous Linux.</p>
-          <ul class="tags"><li>Git</li><li>Dune</li><li>GCC</li><li>Make</li><li>strace</li><li>Gradle</li><li>Maven</li><li>npm</li></ul>
-          <a class="skill-example" href="https://github.com/RayanVSS/The-Flap-Compiler/tree/main/tests"><strong>Tests du compilateur ↗</strong>Consulter les cas de test sur GitHub, de l’analyse syntaxique à la génération de code.</a>
-        </article>
+          <ul class="tags"><li>Git</li><li>Docker</li><li>Dune</li><li>GCC</li><li>Make</li><li>strace</li><li>Gradle</li><li>Maven</li><li>npm</li></ul>
+        </details>
       </div>
-      <div class="skills-footer"><span id="skill-position">1 / 6</span><a href="#projets">Tous les projets →</a></div>
+      <div class="skills-footer"><a href="#projets">Tous les projets →</a></div>
     </section>
 
     <section id="parcours" aria-labelledby="titre-parcours">
@@ -1055,6 +998,7 @@
       <div class="path">
         <div>
           <h3>Université Paris Cité</h3>
+          <a href="./file/universite-paris-cite.png" target="_blank" rel="noopener"><img class="path-logo school-logo" src="./file/universite-paris-cite.png" alt="Logo d’Université Paris Cité"></a>
           <ul class="path-list">
             <li>
               <span class="eyebrow"><time datetime="2025">2025</time> – aujourd’hui</span>
@@ -1070,9 +1014,9 @@
         <div>
           <h3>Certifications</h3>
           <ul class="path-list">
-            <li><strong>Oracle</strong><span>Oracle Cloud Infrastructure 2025 AI Foundations Associate</span></li>
-            <li><strong>DataCamp</strong><span>GitHub Foundations, Intermediate GitHub Concepts, AI Engineer for Developers Associate et Python Data Associate</span></li>
-            <li><strong>CodinGame</strong><span>Certification OCaml</span></li>
+            <li><a href="./file/oracle.svg" target="_blank" rel="noopener"><img class="path-logo" src="./file/oracle.svg" alt="Logo Oracle"></a><strong>Oracle</strong><span>Oracle Cloud Infrastructure 2025 AI Foundations Associate</span></li>
+            <li><a href="./file/datacamp.svg" target="_blank" rel="noopener"><img class="path-logo" src="./file/datacamp.svg" alt="Logo DataCamp"></a><strong>DataCamp</strong><span>GitHub Foundations, Intermediate GitHub Concepts, AI Engineer for Developers Associate et Python Data Associate</span></li>
+            <li><a href="./file/codingame.svg" target="_blank" rel="noopener"><img class="path-logo" src="./file/codingame.svg" alt="Logo CodinGame"></a><strong>CodinGame</strong><span>Certification OCaml</span></li>
           </ul>
         </div>
       </div>
@@ -1083,23 +1027,25 @@
       <div class="contact">
         <div>
           <h2 id="titre-contact">Échangeons</h2>
-          <p class="contact-copy">Une question sur un projet ou une proposition de collaboration ?</p>
+          <p class="contact-copy">Une question sur un projet ou une proposition ?</p>
           <a class="email" href="mailto:rayanbelhassen7@gmail.com">rayanbelhassen7@gmail.com</a>
           <p>Discord : <strong>rayanvss</strong></p>
         </div>
         <div class="actions">
           <a class="button" href="mailto:rayanbelhassen7@gmail.com">M’écrire <span aria-hidden="true">↗</span></a>
-          <a class="button button-outline" href="https://www.linkedin.com/in/rayan-belhassen-459580289/">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="https://www.linkedin.com/in/rayan-belhassen-459580289/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
   </main>
+  <dialog id="launcher" aria-labelledby="launch-label"><form method="dialog"><label id="launch-label" for="launch-query">Rechercher sur le bureau</label><button aria-label="Fermer">×</button></form><input type="search" id="launch-query" autocomplete="off" placeholder="OCaml, CV anglais, contact…"><div id="launch-results"></div></dialog>
 
+  <script src="./desktop-language.js?v=3"></script>
+  <script src="./link/raccourcis.js"></script>
   <script id="desktop-script">
     const $ = selector => document.querySelector(selector);
     const desktop = $('.wallpaper');
     const theme = $('#theme');
-    const pet = $('#pet');
     const cat = $('.cat');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const motion = $('#enable-motion');
@@ -1115,9 +1061,15 @@
     function setTheme(dark) {
       document.body.classList.toggle('dark', dark);
       theme.setAttribute('aria-pressed', String(dark));
-      theme.title = dark ? 'Passer au thème clair' : 'Passer au thème sombre';
+      theme.title = tr(dark ? 'Passer au thème clair' : 'Passer au thème sombre');
       $('meta[name="theme-color"]').content = getComputedStyle(document.body).backgroundColor;
     }
+    let hue = Math.random() * 360;
+    function applyHue() {
+      document.body.style.setProperty('--hue', hue);
+      document.body.classList.add('tinted');
+    }
+    applyHue();
     setTheme(preference('theme') === 'dark');
     theme.onclick = () => {
       const dark = !document.body.classList.contains('dark');
@@ -1147,49 +1099,21 @@
         place(element, position.x * max.x, position.y * max.y);
       }
     }
-    $('#reset').onclick = () => {
-      for (const element of positions.keys()) {
-        for (const key of ['left', 'top', 'right']) element.style.removeProperty(key);
-      }
-      positions.clear();
-    };
     const layoutObserver = new ResizeObserver(restorePositions);
     layoutObserver.observe(desktop);
 
-    const tabs = [...document.querySelectorAll('.skill-menu [role="tab"]')];
-    function selectSkill(index, clicked = false) {
-      tabs.forEach((tab, i) => {
-        const selected = i === index;
-        tab.setAttribute('aria-selected', String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
-      });
-      $('#skill-position').textContent = `${index + 1} / ${tabs.length}`;
-      tabs[index].focus({preventScroll: true});
-      const pane = document.getElementById(tabs[index].getAttribute('aria-controls'));
-      if (clicked && pane.getBoundingClientRect().top > $('#competences').getBoundingClientRect().bottom - 100) {
-        pane.scrollIntoView({block: 'start'});
-      } else tabs[index].scrollIntoView({block: 'nearest'});
-    }
-    tabs.forEach((tab, i) => {
-      tab.onclick = () => selectSkill(i, true);
-      tab.onkeydown = event => {
-        const step = matchMedia('(max-width: 62rem)').matches ? 2 : 1;
-        const next = {
-          ArrowDown: i + step, ArrowUp: i - step,
-          ArrowRight: i + 1, ArrowLeft: i - 1,
-          Home: 0, End: tabs.length - 1
-        }[event.key];
-        if (next === undefined) return;
-        event.preventDefault();
-        selectSkill((next + tabs.length) % tabs.length);
-      };
-    });
 
     // L’adresse désigne la fenêtre active. Les autres gardent leur contenu et leur position.
     const stack = [];
     const windows = $('#windows');
     const panes = [...document.querySelectorAll('main section')];
+    for (const pane of panes) {
+      const bar = pane.querySelector('.window-bar');
+      const content = document.createElement('div');
+      content.className = 'window-content';
+      while (bar.nextSibling) content.append(bar.nextSibling);
+      pane.append(content);
+    }
     const front = () => stack.at(-1);
     function syncWindows() {
       for (const pane of panes) {
@@ -1202,7 +1126,7 @@
       for (const option of windows.options) {
         option.dataset.name ??= option.textContent;
         const open = stack.some(pane => pane.id === option.value);
-        option.textContent = (open ? '● ' : '') + option.dataset.name;
+        option.textContent = (open ? '● ' : '') + tr(option.dataset.name);
       }
       $('#window-count').textContent = stack.length;
       if (front() !== $('#jeux')) pauseGame();
@@ -1323,15 +1247,41 @@
     });
 
     // Le terminal ne manipule que les informations publiques de cette page.
-    const pdf = document.querySelector('.pdf-links a').href;
+    const cvLanguage = $('#cv-language');
     function loadCV() {
       const frame = $('#cv iframe');
-      if (location.hash === '#cv' && !frame.hasAttribute('src')) frame.src = pdf;
+      const pdf = cvLanguage.value;
+      if (frame.getAttribute('src') !== pdf) frame.src = pdf;
+      $('#cv-open').href = $('#cv-download').href = pdf;
     }
+    cvLanguage.addEventListener('change', loadCV);
     const input = $('#command');
     const output = $('#output');
     const terminal = $('#terminal');
-    const commands = ['help', 'ls', 'pwd', 'whoami', 'open', 'clear', 'history', 'echo', 'date', 'snake', 'miaou', 'exit'];
+    const terminalContent = terminal.querySelector('.window-content');
+    const images = new Map([...document.querySelectorAll('.path-logo')].map(img => {
+      img.style.setProperty('--logo-image', `url("${img.src}")`);
+      img.classList.add('themed-logo');
+      return [img.src.split('/').pop(), img];
+    }));
+    const shellFiles = ['cv.pdf', ...images.keys()];
+    const commands = ['help', 'ls', 'cd', 'pwd', 'whoami', 'open', 'clear', 'history', 'echo', 'date', 'snake', 'miaou', 'exit'];
+    const home = '/home/rayan';
+    const linkDir = home + '/link';
+    let cwd = home;
+    function shellPath(path) {
+      path = path.replace(/^~(?=\/|$)/, home);
+      const parts = [];
+      for (const part of (path.startsWith('/') ? path : cwd + '/' + path).split('/')) {
+        if (part === '..') parts.pop();
+        else if (part && part !== '.') parts.push(part);
+      }
+      return '/' + parts.join('/');
+    }
+    function directoryEntries(path) {
+      if (path === home) return ['link/', ...shellFiles];
+      if (path === linkDir) return [...linkPrograms.keys()];
+    }
     const entries = [];
     let cursor = 0, draft = '';
     const entry = $('.entry');
@@ -1352,8 +1302,8 @@
     $('#maximize').onclick = () => {
       const expanded = terminal.classList.toggle('maximized');
       const action = expanded ? 'Restaurer' : 'Agrandir';
-      $('#maximize').title = action;
-      $('#maximize').setAttribute('aria-label', `${action} le terminal`);
+      $('#maximize').title = tr(action);
+      $('#maximize').setAttribute('aria-label', tr(`${action} le terminal`));
       restorePositions();
       focusTerminal();
     };
@@ -1364,31 +1314,35 @@
       $('#welcome').hidden = true;
       output.replaceChildren();
     }
-    function printLine(text, prompt = false) {
+    function printLine(text, prompt = false, literal = false) {
       const line = document.createElement('div');
       if (prompt) {
         const prefix = $('#prompt-prefix').cloneNode(true);
         prefix.removeAttribute('id');
         line.append(prefix, ' ');
       }
-      line.append(text);
+      line.append(!prompt && !literal && typeof text === 'string' ? tr(text) : text);
       output.append(line);
       while (output.childElementCount > 100) output.firstElementChild.remove();
-      terminal.scrollTop = terminal.scrollHeight;
+      terminalContent.scrollTop = terminalContent.scrollHeight;
     }
     function focusTerminal() {
       if (location.hash === '#terminal') {
         input.focus({ preventScroll: true });
-        terminal.scrollTop = terminal.scrollHeight;
+        terminalContent.scrollTop = terminalContent.scrollHeight;
       }
     }
     function complete() {
       const value = input.value.trimStart();
-      const file = /^open\s+/i.test(value);
-      const prefix = file ? value.replace(/^open\s+/i, '') : value;
-      const choices = (file ? ['cv.pdf'] : commands).filter(s => s.startsWith(prefix.toLowerCase()));
+      const [, action = '', token] = value.match(/^(?:(open\s+|cd\s+|ls\s+))?(.*)$/i);
+      const slash = token.lastIndexOf('/') + 1;
+      const base = token.slice(0, slash);
+      const files = directoryEntries(shellPath(base || '.')) || [];
+      const candidates = action.trim() === 'cd' ? files.filter(f => f.endsWith('/')) :
+        action || base ? files : [...commands, ...(cwd === linkDir ? files : ['link/'])];
+      const choices = candidates.filter(s => s.startsWith(token.slice(slash).toLowerCase()));
       if (choices.length === 1) {
-        input.value = (file ? 'open ' : '') + choices[0] + (choices[0] === 'open' ? ' ' : '');
+        input.value = action + base + choices[0] + (!action && ['open', 'cd'].includes(choices[0]) ? ' ' : '');
         input.setSelectionRange(input.value.length, input.value.length);
       } else {
         printLine(choices.join('  ') || 'Aucune suggestion.');
@@ -1438,37 +1392,76 @@
       cursor = entries.length;
       draft = '';
       const [command, ...args] = line.toLowerCase().split(/\s+/);
+      const path = shellPath(command === 'open' ? args.join(' ') : command);
+      const url = path.startsWith(linkDir + '/') && linkPrograms.get(path.slice(linkDir.length + 1));
+      if (url) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+        return;
+      }
       switch (command) {
         case 'help':
+          printLine('cd link : entrer dans les raccourcis · ls : les lister\n./instagram : lancer un raccourci · cd .. : revenir');
           printLine('snake : jouer · miaou : appeler le chat');
-          printLine('ls : fichiers · open [cv.pdf] : lire le CV\npwd : dossier · whoami : utilisateur\necho : afficher du texte · date : heure locale\nclear : effacer · history : historique · exit : fermer\n↑ ↓ : historique · Maj+Tab : quitter la saisie');
+          printLine('ls : fichiers · open <fichier> : ouvrir le CV ou une image\npwd : dossier · whoami : utilisateur\necho : afficher du texte · date : heure locale\nclear : effacer · history : historique · exit : fermer\n↑ ↓ : historique · Maj+Tab : quitter la saisie');
           break;
-        case 'pwd': printLine('/home/rayan'); break;
+        case 'pwd': printLine(cwd); break;
+        case 'cd': {
+          const dest = shellPath(args.join(' ') || '~');
+          if (!directoryEntries(dest)) printLine('Dossier introuvable.');
+          else {
+            cwd = dest;
+            $('#prompt-prefix .shell-path').textContent = cwd.replace(home, '~');
+          }
+          break;
+        }
         case 'whoami': printLine('rayan'); break;
-        case 'ls': printLine('cv.pdf'); break;
+        case 'ls': {
+          const dir = shellPath(args.join(' ') || '.');
+          const names = directoryEntries(dir);
+          if (!names) { printLine('Dossier introuvable.'); break; }
+          const listing = document.createDocumentFragment();
+          names.forEach((name, i) => {
+            if (i) listing.append('\n');
+            const label = document.createElement('span');
+            if (name.endsWith('/')) label.className = 'shell-directory';
+            else if (dir === linkDir) label.className = 'shell-executable';
+            label.textContent = name;
+            listing.append(label);
+          });
+          printLine(listing);
+          break;
+        }
         case 'snake': location.hash = 'jeux'; break;
         case 'miaou':
-          if (cat.hidden) pet.click();
           cat.click();
           printLine('=^•ᴥ•^=  ' + cat.dataset.reaction);
           break;
-        case 'echo': printLine(line.slice(command.length).trimStart()); break;
-        case 'date': printLine(new Date().toLocaleString('fr-FR')); break;
+        case 'echo': printLine(line.slice(command.length).trimStart(), false, true); break;
+        case 'date': printLine(new Date().toLocaleString(desktopLocale)); break;
         case 'clear': clearScreen(); break;
         case 'history': printLine(entries.map((entry, i) => `${i+1}  ${entry}`).join('\n')); break;
         case 'exit': closePane(terminal); break;
         case 'open':
-          if (!args.length || ['cv', 'cv.pdf', './cv.pdf'].includes(args.join(' '))) {
+          if (!args.length || [home + '/cv', home + '/cv.pdf'].includes(path)) {
             location.hash = 'cv';
-            $('#cv').scrollTop = 0;
-          } else printLine('Fichier introuvable. Essaie open cv.pdf');
+            $('#cv .window-content').scrollTop = 0;
+          } else {
+            const image = path.startsWith(home + '/') && images.get(path.slice(home.length + 1).replace(/^file\//, ''));
+            if (image) {
+              const preview = image.cloneNode();
+              preview.className = 'themed-logo';
+              preview.onload = () => { terminalContent.scrollTop = terminalContent.scrollHeight; };
+              preview.src = image.src;
+              output.append(preview);
+            } else printLine('Fichier introuvable. Tape ls pour voir les fichiers.');
+          }
           break;
         default: printLine('Commande inconnue. Tape help pour voir les commandes.');
       }
     };
 
     // Miaulement synthétisé localement au clic, sans lecture automatique.
-    let audio, meowTimer, hue = 70;
+    let audio, meowTimer;
     function meow() {
       if (!window.AudioContext) return;
       audio ??= new AudioContext();
@@ -1511,11 +1504,11 @@
       trip?.pause();
       cat.classList.remove('walking');
       pats++;
+      if (pats % 3 === 0) leavePaws();
       cat.dataset.reaction = pats % 5 === 0 ? '♥ ♥ ♥' : ['Miaou !', 'Mrrp ?', 'Prrr…', 'Miaou !'][pats % 5 - 1];
       cat.classList.add('meowing');
       hue = (hue + 60 + Math.random() * 240) % 360;
-      document.body.style.setProperty('--hue', hue);
-      document.body.classList.add('tinted');
+      applyHue();
       drawBoard();
       $('meta[name="theme-color"]').content = getComputedStyle(document.body).backgroundColor;
       meowTimer = setTimeout(() => {
@@ -1554,17 +1547,6 @@
         pause = setTimeout(walk, 800 + Math.random() * 2600);
       };
     }
-    function showCat(visible) {
-      pet.setAttribute('aria-pressed', String(visible));
-      pet.title = visible ? 'Masquer le chat' : 'Afficher le chat';
-      cat.hidden = !visible;
-      cat.style.transform = `translate(6vw, ${room(cat).y}px)`;
-      walk();
-    }
-    pet.onclick = () => {
-      showCat(cat.hidden);
-      preference('cat', cat.hidden ? 'off' : 'on');
-    };
     motion.checked = preference('motion') === 'on';
     motion.onchange = () => {
       preference('motion', motion.checked ? 'on' : 'off');
@@ -1573,7 +1555,8 @@
     reduced.addEventListener('change', walk);
     document.addEventListener('visibilitychange', walk);
     window.addEventListener('resize', walk);
-    showCat(preference('cat') !== 'off');
+    cat.style.transform = `translate(6vw, ${room(cat).y}px)`;
+    walk();
 
     // Snake : une seule minuterie, suspendue dès que la fenêtre perd le focus.
     const board = $('#board');
@@ -1629,10 +1612,14 @@
     function stopGame(ended = false) {
       clearTimeout(timer);
       state = ended ? 'over' : 'paused';
-      play.textContent = ended ? 'Rejouer' : 'Reprendre';
-      $('#game-status').textContent = ended
-        ? `${apples.length ? 'Partie terminée' : 'Grille complète !'} · Score : ${snake.length - 4}`
-        : 'En pause. Appuie sur Espace ou sur Reprendre.';
+      play.textContent = tr(ended ? 'Rejouer' : 'Reprendre');
+      renderGameStatus();
+    }
+    function renderGameStatus() {
+      $('#game-status').textContent = state === 'over'
+        ? `${tr(apples.length ? 'Partie terminée' : 'Grille complète !')} · Score : ${snake.length - 4}`
+        : state === 'paused' ? tr('En pause. Appuie sur Espace ou sur Reprendre.')
+        : state === 'playing' ? tr('Évite les murs et ta queue. Espace pour mettre en pause.') : '';
     }
     function step() {
       heading = turns.shift() ?? heading;
@@ -1668,7 +1655,7 @@
       if (state === 'over') resetGame();
       state = 'playing';
       play.textContent = 'Pause';
-      $('#game-status').textContent = 'Évite les murs et ta queue. Espace pour mettre en pause.';
+      renderGameStatus();
       timer = setTimeout(step, 260);
     }
     function turn(dir) {
@@ -1694,7 +1681,7 @@
       swipe = [event.clientX, event.clientY];
     };
     window.addEventListener('keydown', event => {
-      if (location.hash !== '#jeux' || event.ctrlKey || event.metaKey || event.altKey) return;
+      if ($('#launcher').open || location.hash !== '#jeux' || event.ctrlKey || event.metaKey || event.altKey) return;
       const dir = ['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].indexOf(event.key);
       if (dir < 0 && event.key !== ' ') return;
       if (event.key === ' ' && event.target.closest('button:not(#play),input')) return;
@@ -1710,7 +1697,7 @@
     document.addEventListener('visibilitychange', pauseGame);
     resetGame();
     document.body.classList.add('managed');
-    navigate();
   </script>
+  <script src="./desktop-tools.js?v=2"></script>
 </body>
 </html>
